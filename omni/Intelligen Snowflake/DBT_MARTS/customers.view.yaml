@@ -1,8 +1,6 @@
 # Reference this view as dbt_marts__customers
 label: Customers
-#This description was pulled from dbt.
-description: Customer overview data mart, offering key details for each unique
-  customer. One row per customer.
+description: Customer overview data mart, one row per unique customer.
 
 schema: DBT_MARTS
 table_name: CUSTOMERS
