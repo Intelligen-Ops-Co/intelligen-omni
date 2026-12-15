@@ -1,0 +1,27 @@
+# Reference this view as cdc_test_data_data__places
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: PLACES
+
+dimensions:
+  place_id:
+    sql: '"PLACE_ID"'
+    format: ID
+    primary_key: true
+
+  place_description:
+    sql: '"PLACE_DESCRIPTION"'
+
+  place_latitude:
+    sql: '"PLACE_LATITUDE"'
+
+  place_longitude:
+    sql: '"PLACE_LONGITUDE"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

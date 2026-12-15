@@ -1,0 +1,44 @@
+# Reference this view as transfermarkt__club_games
+schema: TRANSFERMARKT
+table_name: CLUB_GAMES
+
+dimensions:
+  game_id:
+    sql: '"GAME_ID"'
+    format: ID
+
+  club_id:
+    sql: '"CLUB_ID"'
+    format: ID
+
+  own_goals:
+    sql: '"OWN_GOALS"'
+
+  own_position:
+    sql: '"OWN_POSITION"'
+
+  own_manager_name:
+    sql: '"OWN_MANAGER_NAME"'
+
+  opponent_id:
+    sql: '"OPPONENT_ID"'
+    format: ID
+
+  opponent_goals:
+    sql: '"OPPONENT_GOALS"'
+
+  opponent_position:
+    sql: '"OPPONENT_POSITION"'
+
+  opponent_manager_name:
+    sql: '"OPPONENT_MANAGER_NAME"'
+
+  hosting:
+    sql: '"HOSTING"'
+
+  is_win:
+    sql: '"IS_WIN"'
+
+measures:
+  count:
+    aggregate_type: count

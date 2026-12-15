@@ -1,0 +1,103 @@
+# Reference this view as transfermarkt__transfer_market_overview__players
+# View is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+schema: TRANSFERMARKT
+folder: TRANSFERMARKT/transfer_market_overview
+table_name: PLAYERS
+
+dimensions:
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+    primary_key: true
+
+  first_name:
+    sql: '"FIRST_NAME"'
+
+  last_name:
+    sql: '"LAST_NAME"'
+
+  name:
+    sql: '"NAME"'
+
+  last_season:
+    sql: '"LAST_SEASON"'
+
+  current_club_id:
+    sql: '"CURRENT_CLUB_ID"'
+    format: ID
+
+  player_code:
+    sql: '"PLAYER_CODE"'
+
+  country_of_birth:
+    sql: '"COUNTRY_OF_BIRTH"'
+
+  city_of_birth:
+    sql: '"CITY_OF_BIRTH"'
+
+  country_of_citizenship:
+    sql: '"COUNTRY_OF_CITIZENSHIP"'
+
+  date_of_birth:
+    sql: '"DATE_OF_BIRTH"'
+
+  sub_position:
+    sql: '"SUB_POSITION"'
+
+  position:
+    sql: '"POSITION"'
+
+  foot:
+    sql: '"FOOT"'
+
+  height_in_cm:
+    sql: '"HEIGHT_IN_CM"'
+
+  contract_expiration_date:
+    sql: '"CONTRACT_EXPIRATION_DATE"'
+
+  agent_name:
+    sql: '"AGENT_NAME"'
+
+  image_url:
+    sql: '"IMAGE_URL"'
+
+  url:
+    sql: '"URL"'
+
+  current_club_domestic_competition_id:
+    sql: '"CURRENT_CLUB_DOMESTIC_COMPETITION_ID"'
+    format: ID
+
+  current_club_name:
+    sql: '"CURRENT_CLUB_NAME"'
+
+  market_value_in_eur:
+    sql: '"MARKET_VALUE_IN_EUR"'
+
+  highest_market_value_in_eur:
+    sql: '"HIGHEST_MARKET_VALUE_IN_EUR"'
+
+  nationality:
+    # Dimension is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+    sql: '"COUNTRY_OF_CITIZENSHIP"'
+    description: Player nationality
+
+  player_name:
+    # Dimension is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+    sql: '"NAME"'
+    description: Player name
+
+  player_position:
+    # Dimension is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+    sql: '"POSITION"'
+    description: Playing position
+
+measures:
+  count:
+    aggregate_type: count
+
+  player_count:
+    # Measure is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+    sql: COUNT("PLAYER_ID")
+    description: Number of players

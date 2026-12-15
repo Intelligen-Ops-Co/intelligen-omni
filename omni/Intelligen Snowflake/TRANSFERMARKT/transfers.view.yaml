@@ -1,0 +1,55 @@
+# Reference this view as transfermarkt__transfers
+schema: TRANSFERMARKT
+table_name: TRANSFERS
+
+dimensions:
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  transfer_date:
+    sql: '"TRANSFER_DATE"'
+
+  transfer_season:
+    sql: '"TRANSFER_SEASON"'
+
+  from_club_id:
+    sql: '"FROM_CLUB_ID"'
+    format: ID
+
+  to_club_id:
+    sql: '"TO_CLUB_ID"'
+    format: ID
+
+  from_club_name:
+    sql: '"FROM_CLUB_NAME"'
+    synonyms: [ previous club, selling club, former club ]
+
+  to_club_name:
+    sql: '"TO_CLUB_NAME"'
+    synonyms: [ new club, buying club, destination club ]
+
+  transfer_fee:
+    sql: '"TRANSFER_FEE"'
+    label: Transfer Fee (EUR)
+    ai_context: Transfer fee in EUR. Null for free transfers or loans.
+
+  market_value_in_eur:
+    sql: '"MARKET_VALUE_IN_EUR"'
+    label: Market Value at Transfer (EUR)
+    ai_context: Player's estimated market value at the time of the transfer. Not the
+      current value.
+
+  player_name:
+    sql: '"PLAYER_NAME"'
+    ai_context: Player name at time of transfer. Prefer players.name for filtering
+      by player.
+
+measures:
+  count:
+    aggregate_type: count
+
+ai_context: Player transfer history. market_value_in_eur here is the player's
+  estimated value at the time of the transfer — not a current value. For current
+  value use players.market_value_in_eur; for full history use player_valuations.
+  transfer_fee is null for free transfers and loans.

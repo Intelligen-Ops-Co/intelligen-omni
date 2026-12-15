@@ -1,0 +1,24 @@
+# Reference this view as cdc_test_data_data__duty_calendar
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: DUTY_CALENDAR
+
+dimensions:
+  duty_calendar_id:
+    sql: '"DUTY_CALENDAR_ID"'
+    format: ID
+    primary_key: true
+
+  date:
+    sql: '"DATE"'
+
+  service_context:
+    sql: '"SERVICE_CONTEXT"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

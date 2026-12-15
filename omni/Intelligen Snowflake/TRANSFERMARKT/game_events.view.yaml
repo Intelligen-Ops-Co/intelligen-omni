@@ -1,0 +1,47 @@
+# Reference this view as transfermarkt__game_events
+schema: TRANSFERMARKT
+table_name: GAME_EVENTS
+
+dimensions:
+  game_event_id:
+    sql: '"GAME_EVENT_ID"'
+    format: ID
+
+  date:
+    sql: '"DATE"'
+
+  game_id:
+    sql: '"GAME_ID"'
+    format: ID
+
+  minute:
+    sql: '"MINUTE"'
+
+  type:
+    sql: '"TYPE"'
+
+  club_id:
+    sql: '"CLUB_ID"'
+    format: ID
+
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  description:
+    sql: '"DESCRIPTION"'
+
+  player_in_id:
+    sql: '"PLAYER_IN_ID"'
+    format: ID
+
+  player_assist_id:
+    sql: '"PLAYER_ASSIST_ID"'
+    format: ID
+
+  player_assist_name:
+    sql: '"PLAYER_ASSIST_NAME"'
+
+measures:
+  count:
+    aggregate_type: count

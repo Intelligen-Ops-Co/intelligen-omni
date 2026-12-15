@@ -1,0 +1,44 @@
+# Reference this view as transfermarkt__football_analytics__player_valuations
+# View is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+description: Historical market valuations of players
+
+schema: TRANSFERMARKT
+folder: TRANSFERMARKT/football_analytics
+table_name: PLAYER_VALUATIONS
+
+dimensions:
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  date:
+    sql: '"DATE"'
+
+  market_value_in_eur:
+    sql: '"MARKET_VALUE_IN_EUR"'
+
+  current_club_name:
+    sql: '"CURRENT_CLUB_NAME"'
+
+  current_club_id:
+    sql: '"CURRENT_CLUB_ID"'
+    format: ID
+
+  player_club_domestic_competition_id:
+    sql: '"PLAYER_CLUB_DOMESTIC_COMPETITION_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count
+
+  average_valuation:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: AVG("MARKET_VALUE_IN_EUR")
+    description: Average player market valuation
+
+custom_compound_primary_key_sql:
+  [
+    "${transfermarkt__football_analytics__player_valuations.player_id}",
+    "${transfermarkt__football_analytics__player_valuations.date}"
+  ]

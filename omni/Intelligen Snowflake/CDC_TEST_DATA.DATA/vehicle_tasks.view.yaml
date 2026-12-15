@@ -1,0 +1,49 @@
+# Reference this view as cdc_test_data_data__vehicle_tasks
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: VEHICLE_TASKS
+
+dimensions:
+  vta_id:
+    sql: '"VTA_ID"'
+    format: ID
+
+  vta_calendar_id:
+    sql: '"VTA_CALENDAR_ID"'
+    format: ID
+
+  vta_number:
+    sql: '"VTA_NUMBER"'
+
+  garage_id:
+    sql: '"GARAGE_ID"'
+    format: ID
+
+  vta_start_place:
+    sql: '"VTA_START_PLACE"'
+
+  vta_end_place:
+    sql: '"VTA_END_PLACE"'
+
+  vta_start_time:
+    sql: '"VTA_START_TIME"'
+
+  vta_end_time:
+    sql: '"VTA_END_TIME"'
+
+  vta_operating_days:
+    sql: '"VTA_OPERATING_DAYS"'
+
+  block_vehicle_group:
+    sql: '"BLOCK_VEHICLE_GROUP"'
+
+  block_vehicle_schedule:
+    sql: '"BLOCK_VEHICLE_SCHEDULE"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

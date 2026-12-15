@@ -1,0 +1,66 @@
+# Reference this view as transfermarkt__appearances
+schema: TRANSFERMARKT
+table_name: APPEARANCES
+
+dimensions:
+  appearance_id:
+    sql: '"APPEARANCE_ID"'
+    format: ID
+
+  game_id:
+    sql: '"GAME_ID"'
+    format: ID
+
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  player_club_id:
+    sql: '"PLAYER_CLUB_ID"'
+    format: ID
+    hidden: true
+
+  player_current_club_id:
+    sql: '"PLAYER_CURRENT_CLUB_ID"'
+    format: ID
+    hidden: true
+
+  date:
+    sql: '"DATE"'
+
+  player_name:
+    sql: '"PLAYER_NAME"'
+
+  competition_id:
+    sql: '"COMPETITION_ID"'
+    format: ID
+    hidden: true
+    ai_context: Raw FK — join to competitions view for competition name/country filters.
+
+  yellow_cards:
+    sql: '"YELLOW_CARDS"'
+
+  red_cards:
+    sql: '"RED_CARDS"'
+
+  goals:
+    sql: '"GOALS"'
+
+  assists:
+    sql: '"ASSISTS"'
+
+  minutes_played:
+    sql: '"MINUTES_PLAYED"'
+
+measures:
+  count:
+    aggregate_type: count
+
+  total_goals:
+    sql: ${transfermarkt__appearances.goals}
+    aggregate_type: sum
+
+ai_context: One row per player per game appearance. competition_id is a raw FK —
+  join to competitions view for competition name and country filters.
+  player_name here is the player's name at time of appearance; prefer
+  players.name for filtering by player.

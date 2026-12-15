@@ -1,0 +1,7 @@
+base_view: dbt_marts__order_items
+
+joins:
+  dbt_marts__orders:
+    dbt_marts__locations: {}
+    dbt_marts__customers: {}
+  dbt_marts__products: {}

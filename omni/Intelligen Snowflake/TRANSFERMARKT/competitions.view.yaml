@@ -1,0 +1,62 @@
+# Reference this view as transfermarkt__competitions
+schema: TRANSFERMARKT
+table_name: COMPETITIONS
+
+dimensions:
+  competition_id:
+    sql: '"COMPETITION_ID"'
+    format: ID
+
+  competition_code:
+    sql: '"COMPETITION_CODE"'
+
+  name:
+    sql: '"NAME"'
+    label: Competition Name
+    synonyms: [ league, tournament, championship, cup ]
+
+  sub_type:
+    sql: '"SUB_TYPE"'
+    label: Competition Sub-Type
+    ai_context: More specific competition type (e.g., 'domestic_cup'). type is the
+      broad category.
+
+  type:
+    sql: '"TYPE"'
+    label: Competition Type
+    sample_values: [ domestic_league, domestic_cup, international_cup ]
+    ai_context: Broad competition category.
+
+  country_id:
+    sql: '"COUNTRY_ID"'
+    format: ID
+
+  country_name:
+    sql: '"COUNTRY_NAME"'
+
+  domestic_league_code:
+    sql: '"DOMESTIC_LEAGUE_CODE"'
+
+  confederation:
+    sql: '"CONFEDERATION"'
+    label: Confederation
+    sample_values: [ europa, america, asia, africa, oceania ]
+
+  url:
+    sql: '"URL"'
+    tags: [ hide_from_ai ]
+    hidden: true
+
+  is_major_national_league:
+    sql: '"IS_MAJOR_NATIONAL_LEAGUE"'
+    label: Is Major National League
+    ai_context: True for top-tier domestic leagues (e.g., Premier League,
+      Bundesliga, La Liga).
+
+measures:
+  count:
+    aggregate_type: count
+
+ai_context: Competition and league information. is_major_national_league is true
+  for top-tier domestic leagues (e.g., Premier League, Bundesliga). type and
+  sub_type describe the competition category.

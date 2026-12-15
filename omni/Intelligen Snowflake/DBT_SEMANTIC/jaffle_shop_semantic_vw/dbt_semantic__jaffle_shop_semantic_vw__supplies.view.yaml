@@ -1,0 +1,50 @@
+# Reference this view as dbt_semantic__jaffle_shop_semantic_vw__supplies
+# View is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+description: Supply items, one row per supply-product combination
+
+schema: DBT_MARTS
+folder: DBT_SEMANTIC/jaffle_shop_semantic_vw
+table_name: SUPPLIES
+
+dimensions:
+  supply_uuid:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"SUPPLY_UUID"'
+    description: Unique supply-product combination identifier
+    primary_key: true
+
+  supply_id:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"SUPPLY_ID"'
+    format: ID
+    description: Supply identifier
+
+  product_id:
+    sql: '"PRODUCT_ID"'
+    format: ID
+
+  supply_name:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"SUPPLY_NAME"'
+    description: Name of the supply item
+
+  supply_cost:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"SUPPLY_COST"'
+    description: Unit cost of the supply item
+
+  is_perishable_supply:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"IS_PERISHABLE_SUPPLY"'
+    description: Whether the supply is perishable
+    synonyms: [ perishable, is_perishable ]
+
+measures:
+  count:
+    aggregate_type: count
+
+  total_supply_cost_sum:
+    # Measure is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: SUM("SUPPLY_COST")
+    description: Total cost of all supply items
+    synonyms: [ supply spend, supply cost ]

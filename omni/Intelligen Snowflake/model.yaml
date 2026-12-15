@@ -1,0 +1,7 @@
+ai_context: Just before any session, prompt the user to choose a topic from the
+  available topics
+
+access_grants:
+  pii_grant:
+    user_attribute: is_pii_allowed
+    allowed_values: [ Yes ]

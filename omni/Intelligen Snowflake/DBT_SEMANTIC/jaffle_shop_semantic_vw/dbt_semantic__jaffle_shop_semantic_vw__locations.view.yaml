@@ -1,0 +1,42 @@
+# Reference this view as dbt_semantic__jaffle_shop_semantic_vw__locations
+# View is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+description: Store location dimension table
+
+schema: DBT_MARTS
+folder: DBT_SEMANTIC/jaffle_shop_semantic_vw
+table_name: LOCATIONS
+
+dimensions:
+  location_id:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"LOCATION_ID"'
+    format: ID
+    description: Unique store location identifier
+    primary_key: true
+
+  location_name:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"LOCATION_NAME"'
+    description: Name of the store location
+    synonyms: [ store_name, store ]
+
+  tax_rate:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"TAX_RATE"'
+    description: Tax rate for the location
+
+  opened_date:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"OPENED_DATE"'
+    description: Date the location opened
+    synonyms: [ store open date, opening date ]
+
+measures:
+  count:
+    aggregate_type: count
+
+  avg_tax_rate:
+    # Measure is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: AVG("TAX_RATE")
+    description: Average tax rate across locations
+    synonyms: [ average tax rate, tax rate ]

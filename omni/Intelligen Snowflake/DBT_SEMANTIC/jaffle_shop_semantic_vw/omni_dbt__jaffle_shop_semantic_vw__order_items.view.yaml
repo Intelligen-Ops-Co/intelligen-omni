@@ -1,0 +1,76 @@
+# Reference this view as omni_dbt__jaffle_shop_semantic_vw__order_items
+# View is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+schema_label: ""
+description: Line items within each order
+
+schema: omni_dbt
+folder: DBT_SEMANTIC/jaffle_shop_semantic_vw
+table_name: ORDER_ITEMS
+
+dimensions:
+  order_item_id:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"ORDER_ITEM_ID"'
+    format: ID
+    description: Unique order item identifier
+    primary_key: true
+
+  order_id:
+    sql: '"ORDER_ID"'
+    format: ID
+
+  product_id:
+    sql: '"PRODUCT_ID"'
+    format: ID
+
+  ordered_at:
+    sql: '"ORDERED_AT"'
+
+  product_name:
+    sql: '"PRODUCT_NAME"'
+
+  product_price:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"PRODUCT_PRICE"'
+    description: Price of the product at time of order
+
+  is_food_item:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"IS_FOOD_ITEM"'
+    description: Whether this line item is a food item
+
+  is_drink_item:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"IS_DRINK_ITEM"'
+    description: Whether this line item is a drink item
+
+  supply_cost:
+    sql: '"SUPPLY_COST"'
+
+measures:
+  count:
+    aggregate_type: count
+
+  drink_revenue_sum:
+    # Measure is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: SUM(CASE WHEN
+      ${omni_dbt__jaffle_shop_semantic_vw__order_items.is_drink_item} THEN
+      ${omni_dbt__jaffle_shop_semantic_vw__order_items.product_price} ELSE 0
+      END)
+    description: Revenue from drink items only
+    synonyms: [ drink sales ]
+
+  food_revenue_sum:
+    # Measure is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: SUM(CASE WHEN
+      ${omni_dbt__jaffle_shop_semantic_vw__order_items.is_food_item} THEN
+      ${omni_dbt__jaffle_shop_semantic_vw__order_items.product_price} ELSE 0
+      END)
+    description: Revenue from food items only
+    synonyms: [ food sales ]
+
+  revenue_sum:
+    # Measure is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: SUM(${omni_dbt__jaffle_shop_semantic_vw__order_items.product_price})
+    description: Sum of product revenue across all order items, excludes tax
+    synonyms: [ revenue, sales ]

@@ -1,0 +1,6 @@
+base_view: dbt_semantic__jaffle_shop_semantic_vw__orders
+group_label: Sales
+
+joins:
+  dbt_semantic__jaffle_shop_semantic_vw__customers: {}
+  dbt_semantic__jaffle_shop_semantic_vw__locations: {}

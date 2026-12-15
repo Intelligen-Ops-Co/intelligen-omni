@@ -1,0 +1,65 @@
+# Reference this view as cdc_test_data_data__vehicle_schedules
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: VEHICLE_SCHEDULES
+
+dimensions:
+  vsc_id:
+    sql: '"VSC_ID"'
+    format: ID
+
+  vsc_name:
+    sql: '"VSC_NAME"'
+
+  vsc_sched_type:
+    sql: '"VSC_SCHED_TYPE"'
+
+  vsc_scenario:
+    sql: '"VSC_SCENARIO"'
+
+  vsc_booking:
+    sql: '"VSC_BOOKING"'
+
+  vsc_scheduling_unit:
+    sql: '"VSC_SCHEDULING_UNIT"'
+
+  vsc_scheduling_unit_type:
+    sql: '"VSC_SCHEDULING_UNIT_TYPE"'
+
+  vsc_production_phase:
+    sql: '"VSC_PRODUCTION_PHASE"'
+
+  vsc_parameter_version:
+    sql: '"VSC_PARAMETER_VERSION"'
+
+  vsc_rule_version:
+    sql: '"VSC_RULE_VERSION"'
+
+  vsc_layover_version:
+    sql: '"VSC_LAYOVER_VERSION"'
+
+  vsc_garage_usage_version:
+    sql: '"VSC_GARAGE_USAGE_VERSION"'
+
+  vsc_vehc_coverage_version:
+    sql: '"VSC_VEHC_COVERAGE_VERSION"'
+
+  vsc_relief_opportunity_version:
+    sql: '"VSC_RELIEF_OPPORTUNITY_VERSION"'
+
+  vsc_route_version:
+    sql: '"VSC_ROUTE_VERSION"'
+
+  vsc_runtime_version:
+    sql: '"VSC_RUNTIME_VERSION"'
+
+  vsc_deadhead_version:
+    sql: '"VSC_DEADHEAD_VERSION"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

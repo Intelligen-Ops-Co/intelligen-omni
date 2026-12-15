@@ -1,0 +1,78 @@
+# Reference this view as transfermarkt__clubs
+schema: TRANSFERMARKT
+table_name: CLUBS
+
+dimensions:
+  club_id:
+    sql: '"CLUB_ID"'
+    format: ID
+
+  club_code:
+    sql: '"CLUB_CODE"'
+
+  name:
+    sql: '"NAME"'
+    label: Club Name
+
+  domestic_competition_id:
+    sql: '"DOMESTIC_COMPETITION_ID"'
+    format: ID
+
+  total_market_value:
+    sql: '"TOTAL_MARKET_VALUE"'
+    label: Total Squad Market Value
+    ai_context: Combined market value of all players in the squad in EUR.
+
+  squad_size:
+    sql: '"SQUAD_SIZE"'
+
+  average_age:
+    sql: '"AVERAGE_AGE"'
+
+  foreigners_number:
+    sql: '"FOREIGNERS_NUMBER"'
+
+  foreigners_percentage:
+    sql: '"FOREIGNERS_PERCENTAGE"'
+    label: Foreigners %
+    ai_context: Percentage of squad players who are foreign nationals.
+
+  national_team_players:
+    sql: '"NATIONAL_TEAM_PLAYERS"'
+    ai_context: Number of players in the squad currently called up to a national team.
+
+  stadium_name:
+    sql: '"STADIUM_NAME"'
+
+  stadium_seats:
+    sql: '"STADIUM_SEATS"'
+
+  net_transfer_record:
+    sql: '"NET_TRANSFER_RECORD"'
+    ai_context: Net transfer spend (positive = net spend, negative = net income).
+      Stored as a formatted string, not a numeric value.
+
+  coach_name:
+    sql: '"COACH_NAME"'
+
+  last_season:
+    sql: '"LAST_SEASON"'
+
+  filename:
+    sql: '"FILENAME"'
+    tags: [ hide_from_ai ]
+    hidden: true
+
+  url:
+    sql: '"URL"'
+    tags: [ hide_from_ai ]
+    hidden: true
+
+measures:
+  count:
+    aggregate_type: count
+
+ai_context: "This view is aliased three ways in the topic: clubs_current
+  (player's current club), clubs_home (home team in a match), clubs_away (away
+  team in a match). Always use the correct alias for the context — do not mix
+  them. All three are the same underlying CLUBS table."

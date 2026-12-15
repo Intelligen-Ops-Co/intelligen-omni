@@ -1,0 +1,77 @@
+# Reference this view as transfermarkt__football_analytics__home_club
+# View is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+description: Clubs as home team in games
+
+schema: TRANSFERMARKT
+folder: TRANSFERMARKT/football_analytics
+table_name: CLUBS
+
+dimensions:
+  club_id:
+    sql: '"CLUB_ID"'
+    format: ID
+    primary_key: true
+
+  club_code:
+    sql: '"CLUB_CODE"'
+
+  name:
+    sql: '"NAME"'
+
+  domestic_competition_id:
+    sql: '"DOMESTIC_COMPETITION_ID"'
+    format: ID
+
+  total_market_value:
+    sql: '"TOTAL_MARKET_VALUE"'
+
+  squad_size:
+    sql: '"SQUAD_SIZE"'
+
+  average_age:
+    sql: '"AVERAGE_AGE"'
+
+  foreigners_number:
+    sql: '"FOREIGNERS_NUMBER"'
+
+  foreigners_percentage:
+    sql: '"FOREIGNERS_PERCENTAGE"'
+
+  national_team_players:
+    sql: '"NATIONAL_TEAM_PLAYERS"'
+
+  stadium_name:
+    sql: '"STADIUM_NAME"'
+
+  stadium_seats:
+    sql: '"STADIUM_SEATS"'
+
+  net_transfer_record:
+    sql: '"NET_TRANSFER_RECORD"'
+
+  coach_name:
+    sql: '"COACH_NAME"'
+
+  last_season:
+    sql: '"LAST_SEASON"'
+
+  filename:
+    sql: '"FILENAME"'
+
+  url:
+    sql: '"URL"'
+
+  home_club_name:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"NAME"'
+    description: Name of home club in match
+    synonyms: [ home team name ]
+
+measures:
+  count:
+    aggregate_type: count
+
+  home_club_count:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: COUNT("CLUB_ID")
+    description: Number of home clubs

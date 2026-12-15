@@ -1,0 +1,8 @@
+base_view: transfermarkt__transfer_market_overview__transfers
+label: Transfer Market Overview
+group_label: TRANSFERMARKT
+description: Simple transfer market overview for players, clubs, and transfers.
+
+joins:
+  transfermarkt__transfer_market_overview__players:
+    transfermarkt__transfer_market_overview__clubs: {}

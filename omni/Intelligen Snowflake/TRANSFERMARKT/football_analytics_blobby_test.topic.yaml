@@ -1,0 +1,229 @@
+base_view: transfermarkt__appearances
+label: Football Analytics Blobby Test
+group_label: TRANSFERMARKT
+description: Semantic view for football/soccer analytics with player, club,
+  game, and transfer data
+
+ai_fields: [ all_views.*, -tag:hide_from_ai ]
+
+joins:
+  transfermarkt__players:
+    transfermarkt__transfers: {}
+    transfermarkt__player_valuations: {}
+    transfermarkt__clubs_current: {}
+  transfermarkt__games:
+    transfermarkt__clubs_home: {}
+    transfermarkt__clubs_away: {}
+    transfermarkt__competitions: {}
+
+views:
+  transfermarkt__appearances:
+    label: Appearances
+    display_order: 1
+    description: Individual player appearances in games
+
+    measures:
+      total_goals:
+        sql: ${transfermarkt__appearances.goals}
+        label: Total Goals
+        format: number_0
+        description: Total goals scored across all appearances
+        aggregate_type: sum
+
+      total_assists:
+        sql: ${transfermarkt__appearances.assists}
+        label: Total Assists
+        format: number_0
+        description: Total assists across all appearances
+        aggregate_type: sum
+
+      average_goals_per_game:
+        sql: ${transfermarkt__appearances.goals}
+        label: Average Goals per Game
+        format: number_2
+        description: Average goals per game appearance
+        aggregate_type: average
+
+      total_minutes_played:
+        sql: ${transfermarkt__appearances.minutes_played}
+        label: Total Minutes Played
+        format: number_0
+        description: Total minutes played
+        aggregate_type: sum
+
+      total_yellow_cards:
+        sql: ${transfermarkt__appearances.yellow_cards}
+        label: Total Yellow Cards
+        format: number_0
+        description: Total yellow cards received
+        aggregate_type: sum
+
+      total_red_cards:
+        sql: ${transfermarkt__appearances.red_cards}
+        label: Total Red Cards
+        format: number_0
+        description: Total red cards received
+        aggregate_type: sum
+
+      appearance_count:
+        label: Appearance Count
+        description: Number of game appearances
+        aggregate_type: count
+
+  transfermarkt__players:
+    label: Players
+    display_order: 2
+    description: Player profile and career information
+
+    measures:
+      player_count:
+        label: Player Count
+        description: Number of players
+        aggregate_type: count
+
+      average_market_value:
+        sql: ${transfermarkt__players.market_value_in_eur}
+        label: Average Market Value
+        format: currency_0
+        description: Average market value
+        aggregate_type: average
+
+  transfermarkt__games:
+    label: Games
+    display_order: 3
+    description: Match results and details
+
+    measures:
+      game_count:
+        label: Game Count
+        description: Number of games
+        aggregate_type: count
+
+      average_attendance:
+        sql: ${transfermarkt__games.attendance}
+        label: Average Attendance
+        format: number_0
+        description: Average match attendance
+        aggregate_type: average
+
+      game_home_goals:
+        sql: ${transfermarkt__games.home_club_goals}
+        label: Home Club Goals
+        format: number_0
+        description: Total home goals scored in all games
+        aggregate_type: sum
+
+      game_away_goals:
+        sql: ${transfermarkt__games.away_club_goals}
+        label: Away Club Goals
+        format: number_0
+        description: Total away goals scored in all games
+        aggregate_type: sum
+
+  transfermarkt__competitions:
+    label: Competitions
+    display_order: 4
+    description: Competition and league information
+
+  transfermarkt__transfers:
+    label: Transfers
+    display_order: 8
+    description: Player transfer history
+
+    measures:
+      total_transfer_fees:
+        sql: ${transfermarkt__transfers.transfer_fee}
+        label: Total Transfer Fees
+        format: currency_0
+        description: Total transfer fees spent
+        aggregate_type: sum
+
+      average_transfer_fee:
+        sql: ${transfermarkt__transfers.transfer_fee}
+        label: Average Transfer Fee
+        format: currency_0
+        description: Average transfer fee
+        aggregate_type: average
+
+      transfer_count:
+        label: Transfer Count
+        description: Number of transfers
+        aggregate_type: count
+
+  transfermarkt__player_valuations:
+    label: Player Valuations
+    display_order: 9
+    description: Historical market valuations of players
+
+    measures:
+      average_valuation:
+        sql: ${transfermarkt__player_valuations.market_value_in_eur}
+        label: Average Valuation
+        format: currency_0
+        description: Average player market valuation
+        aggregate_type: average
+
+relationships:
+  - join_from_view: transfermarkt__appearances
+    join_to_view: transfermarkt__players
+    join_type: always_left
+    on_sql: ${transfermarkt__appearances.player_id} =
+      ${transfermarkt__players.player_id}
+    relationship_type: many_to_one
+
+  - join_from_view: transfermarkt__appearances
+    join_to_view: transfermarkt__games
+    join_type: always_left
+    on_sql: ${transfermarkt__appearances.game_id} = ${transfermarkt__games.game_id}
+    relationship_type: many_to_one
+
+  - join_from_view: transfermarkt__players
+    join_to_view: transfermarkt__clubs
+    join_to_view_as: transfermarkt__clubs_current
+    join_type: always_left
+    on_sql: ${transfermarkt__players.current_club_id} =
+      ${transfermarkt__clubs_current.club_id}
+    relationship_type: many_to_one
+
+  - join_from_view: transfermarkt__games
+    join_to_view: transfermarkt__competitions
+    join_type: always_left
+    on_sql: ${transfermarkt__games.competition_id} =
+      ${transfermarkt__competitions.competition_id}
+    relationship_type: many_to_one
+
+  - join_from_view: transfermarkt__games
+    join_to_view: transfermarkt__clubs
+    join_to_view_as: transfermarkt__clubs_home
+    join_type: always_left
+    on_sql: ${transfermarkt__games.home_club_id} = ${transfermarkt__clubs_home.club_id}
+    relationship_type: many_to_one
+
+  - join_from_view: transfermarkt__games
+    join_to_view: transfermarkt__clubs
+    join_to_view_as: transfermarkt__clubs_away
+    join_type: always_left
+    on_sql: ${transfermarkt__games.away_club_id} = ${transfermarkt__clubs_away.club_id}
+    relationship_type: many_to_one
+
+  - join_from_view: transfermarkt__players
+    join_to_view: transfermarkt__transfers
+    join_type: always_left
+    on_sql: ${transfermarkt__players.player_id} = ${transfermarkt__transfers.player_id}
+    relationship_type: one_to_many
+
+  - join_from_view: transfermarkt__players
+    join_to_view: transfermarkt__player_valuations
+    join_type: always_left
+    on_sql: ${transfermarkt__players.player_id} =
+      ${transfermarkt__player_valuations.player_id}
+    relationship_type: one_to_many
+
+ai_context: "Football/soccer analytics dataset covering player appearances,
+  transfers, market valuations, match results, and competition data sourced from
+  Transfermarkt. Base view is appearances — queries about players or games
+  always join through appearances. Clubs appear three times (clubs_current,
+  clubs_home, clubs_away) — use clubs_current for player club info,
+  clubs_home/clubs_away for match context. market_value_in_eur exists in three
+  views: use players for current value, transfers for value at time of transfer,
+  player_valuations for full historical time series."

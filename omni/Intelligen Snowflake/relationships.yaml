@@ -1,0 +1,394 @@
+# Relationship is defined in the 'orders' dbt semantic model (models/jaffle_shop/marts/orders.yml)
+- join_from_view: dbt_marts__orders
+  join_to_view: dbt_marts__locations
+  join_type: always_left
+  on_sql: ${dbt_marts__orders._entity_location} =
+    ${dbt_marts__locations._entity_location}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the 'orders' dbt semantic model (models/jaffle_shop/marts/orders.yml)
+- join_from_view: dbt_marts__orders
+  join_to_view: dbt_marts__customers
+  join_type: always_left
+  on_sql: ${dbt_marts__orders._entity_customer} =
+    ${dbt_marts__customers._entity_customer}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the 'order_item' dbt semantic model (models/jaffle_shop/marts/order_items.yml)
+- join_from_view: dbt_marts__order_items
+  join_to_view: dbt_marts__orders
+  join_type: always_left
+  on_sql: ${dbt_marts__order_items._entity_order_id} =
+    ${dbt_marts__orders._entity_order_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the 'order_item' dbt semantic model (models/jaffle_shop/marts/order_items.yml)
+- join_from_view: dbt_marts__order_items
+  join_to_view: dbt_marts__products
+  join_type: always_left
+  on_sql: ${dbt_marts__order_items._entity_product} =
+    ${dbt_marts__products._entity_product}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__blocks
+  join_to_view: cdc_test_data_data__block_calendar
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__blocks.block_calendar_id} =
+    ${cdc_test_data_data__block_calendar.block_calendar_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__blocks
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__blocks.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__block_activities
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__block_activities.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__block_calendar
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__block_calendar.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__block_vtas
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__block_vtas.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__crew_schedules
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__crew_schedules.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__depots
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__depots.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__duties
+  join_to_view: cdc_test_data_data__duty_calendar
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__duties.duty_calendar_id} =
+    ${cdc_test_data_data__duty_calendar.duty_calendar_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__duties
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__duties.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__duty_activities
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__duty_activities.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__duty_calendar
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__duty_calendar.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__places
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__places.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__stops
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__stops.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__trips
+  join_to_view: cdc_test_data_data__trip_calendar
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__trips.trip_calendar_id} =
+    ${cdc_test_data_data__trip_calendar.trip_calendar_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__trips
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__trips.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__trip_calendar
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__trip_calendar.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__trip_stops
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__trip_stops.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__vehicle_schedules
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__vehicle_schedules.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__vehicle_tasks
+  join_to_view: cdc_test_data_data__vta_calendar
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__vehicle_tasks.vta_calendar_id} =
+    ${cdc_test_data_data__vta_calendar.vta_calendar_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__vehicle_tasks
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__vehicle_tasks.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+- join_from_view: cdc_test_data_data__vta_calendar
+  join_to_view: cdc_test_data_data__export
+  join_type: always_left
+  on_sql: ${cdc_test_data_data__vta_calendar.export_id} =
+    ${cdc_test_data_data__export.export_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: dbt_semantic__jaffle_shop_semantic_vw__orders
+  join_to_view: dbt_semantic__jaffle_shop_semantic_vw__customers
+  join_type: always_left
+  on_sql: ${dbt_semantic__jaffle_shop_semantic_vw__orders.customer_id} =
+    ${dbt_semantic__jaffle_shop_semantic_vw__customers.customer_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: dbt_semantic__jaffle_shop_semantic_vw__orders
+  join_to_view: dbt_semantic__jaffle_shop_semantic_vw__locations
+  join_type: always_left
+  on_sql: ${dbt_semantic__jaffle_shop_semantic_vw__orders.location_id} =
+    ${dbt_semantic__jaffle_shop_semantic_vw__locations.location_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: dbt_semantic__jaffle_shop_semantic_vw__order_items
+  join_to_view: dbt_semantic__jaffle_shop_semantic_vw__orders
+  join_type: always_left
+  on_sql: ${dbt_semantic__jaffle_shop_semantic_vw__order_items.order_id} =
+    ${dbt_semantic__jaffle_shop_semantic_vw__orders.order_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: dbt_semantic__jaffle_shop_semantic_vw__order_items
+  join_to_view: dbt_semantic__jaffle_shop_semantic_vw__products
+  join_type: always_left
+  on_sql: ${dbt_semantic__jaffle_shop_semantic_vw__order_items.product_id} =
+    ${dbt_semantic__jaffle_shop_semantic_vw__products.product_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: dbt_semantic__jaffle_shop_semantic_vw__supplies
+  join_to_view: dbt_semantic__jaffle_shop_semantic_vw__products
+  join_type: always_left
+  on_sql: ${dbt_semantic__jaffle_shop_semantic_vw__supplies.product_id} =
+    ${dbt_semantic__jaffle_shop_semantic_vw__products.product_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: dbt_semantic__orders_time_spine__orders
+  join_to_view: dbt_semantic__orders_time_spine__metricflow_time_spine
+  join_type: always_left
+  on_sql: ${dbt_semantic__orders_time_spine__orders.ordered_at} =
+    ${dbt_semantic__orders_time_spine__metricflow_time_spine.date_day}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: transfermarkt__football_analytics__appearances
+  join_to_view: transfermarkt__football_analytics__games
+  join_type: always_left
+  on_sql: ${transfermarkt__football_analytics__appearances.game_id} =
+    ${transfermarkt__football_analytics__games.game_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: transfermarkt__football_analytics__appearances
+  join_to_view: transfermarkt__football_analytics__players
+  join_type: always_left
+  on_sql: ${transfermarkt__football_analytics__appearances.player_id} =
+    ${transfermarkt__football_analytics__players.player_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: transfermarkt__football_analytics__games
+  join_to_view: transfermarkt__football_analytics__away_club
+  join_type: always_left
+  on_sql: ${transfermarkt__football_analytics__games.away_club_id} =
+    ${transfermarkt__football_analytics__away_club.club_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: transfermarkt__football_analytics__games
+  join_to_view: transfermarkt__football_analytics__competitions
+  join_type: always_left
+  on_sql: ${transfermarkt__football_analytics__games.competition_id} =
+    ${transfermarkt__football_analytics__competitions.competition_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: transfermarkt__football_analytics__games
+  join_to_view: transfermarkt__football_analytics__home_club
+  join_type: always_left
+  on_sql: ${transfermarkt__football_analytics__games.home_club_id} =
+    ${transfermarkt__football_analytics__home_club.club_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: transfermarkt__football_analytics__players
+  join_to_view: transfermarkt__football_analytics__current_club
+  join_type: always_left
+  on_sql: ${transfermarkt__football_analytics__players.current_club_id} =
+    ${transfermarkt__football_analytics__current_club.club_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: transfermarkt__football_analytics__player_valuations
+  join_to_view: transfermarkt__football_analytics__players
+  join_type: always_left
+  on_sql: ${transfermarkt__football_analytics__player_valuations.player_id} =
+    ${transfermarkt__football_analytics__players.player_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: transfermarkt__football_analytics__transfers
+  join_to_view: transfermarkt__football_analytics__current_club
+  join_type: always_left
+  on_sql: ${transfermarkt__football_analytics__transfers.from_club_id} =
+    ${transfermarkt__football_analytics__current_club.club_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: transfermarkt__football_analytics__transfers
+  join_to_view: transfermarkt__football_analytics__players
+  join_type: always_left
+  on_sql: ${transfermarkt__football_analytics__transfers.player_id} =
+    ${transfermarkt__football_analytics__players.player_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: transfermarkt__transfer_market_overview__players
+  join_to_view: transfermarkt__transfer_market_overview__clubs
+  join_type: always_left
+  on_sql: ${transfermarkt__transfer_market_overview__players.current_club_id} =
+    ${transfermarkt__transfer_market_overview__clubs.club_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: transfermarkt__transfer_market_overview__transfers
+  join_to_view: transfermarkt__transfer_market_overview__players
+  join_type: always_left
+  on_sql: ${transfermarkt__transfer_market_overview__transfers.player_id} =
+    ${transfermarkt__transfer_market_overview__players.player_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the 'orders' dbt semantic model (models/jaffle_shop/marts/orders.yml)
+- join_from_view: omni_dbt_dbt_marts__orders
+  join_to_view: omni_dbt_dbt_marts__customers
+  join_type: always_left
+  on_sql: ${omni_dbt_dbt_marts__orders._entity_customer} =
+    ${omni_dbt_dbt_marts__customers._entity_customer}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the 'orders' dbt semantic model (models/jaffle_shop/marts/orders.yml)
+- join_from_view: omni_dbt_dbt_marts__orders
+  join_to_view: omni_dbt_dbt_marts__locations
+  join_type: always_left
+  on_sql: ${omni_dbt_dbt_marts__orders._entity_location} =
+    ${omni_dbt_dbt_marts__locations._entity_location}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the 'order_item' dbt semantic model (models/jaffle_shop/marts/order_items.yml)
+- join_from_view: omni_dbt_dbt_marts__order_items
+  join_to_view: omni_dbt_dbt_marts__orders
+  join_type: always_left
+  on_sql: ${omni_dbt_dbt_marts__order_items._entity_order_id} =
+    ${omni_dbt_dbt_marts__orders._entity_order_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the 'order_item' dbt semantic model (models/jaffle_shop/marts/order_items.yml)
+- join_from_view: omni_dbt_dbt_marts__order_items
+  join_to_view: omni_dbt_dbt_marts__products
+  join_type: always_left
+  on_sql: ${omni_dbt_dbt_marts__order_items._entity_product} =
+    ${omni_dbt_dbt_marts__products._entity_product}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: omni_dbt__jaffle_shop_semantic_vw__orders
+  join_to_view: omni_dbt__jaffle_shop_semantic_vw__customers
+  join_type: always_left
+  on_sql: ${omni_dbt__jaffle_shop_semantic_vw__orders.customer_id} =
+    ${omni_dbt__jaffle_shop_semantic_vw__customers.customer_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: omni_dbt__jaffle_shop_semantic_vw__orders
+  join_to_view: omni_dbt__jaffle_shop_semantic_vw__locations
+  join_type: always_left
+  on_sql: ${omni_dbt__jaffle_shop_semantic_vw__orders.location_id} =
+    ${omni_dbt__jaffle_shop_semantic_vw__locations.location_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: omni_dbt__jaffle_shop_semantic_vw__order_items
+  join_to_view: omni_dbt__jaffle_shop_semantic_vw__orders
+  join_type: always_left
+  on_sql: ${omni_dbt__jaffle_shop_semantic_vw__order_items.order_id} =
+    ${omni_dbt__jaffle_shop_semantic_vw__orders.order_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: omni_dbt__jaffle_shop_semantic_vw__order_items
+  join_to_view: omni_dbt__jaffle_shop_semantic_vw__products
+  join_type: always_left
+  on_sql: ${omni_dbt__jaffle_shop_semantic_vw__order_items.product_id} =
+    ${omni_dbt__jaffle_shop_semantic_vw__products.product_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: omni_dbt__jaffle_shop_semantic_vw__supplies
+  join_to_view: omni_dbt__jaffle_shop_semantic_vw__products
+  join_type: always_left
+  on_sql: ${omni_dbt__jaffle_shop_semantic_vw__supplies.product_id} =
+    ${omni_dbt__jaffle_shop_semantic_vw__products.product_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the data warehouse
+- join_from_view: omni_dbt__orders_time_spine__orders
+  join_to_view: omni_dbt__orders_time_spine__metricflow_time_spine
+  join_type: always_left
+  on_sql: ${omni_dbt__orders_time_spine__orders.ordered_at} =
+    ${omni_dbt__orders_time_spine__metricflow_time_spine.date_day}
+  relationship_type: assumed_many_to_one

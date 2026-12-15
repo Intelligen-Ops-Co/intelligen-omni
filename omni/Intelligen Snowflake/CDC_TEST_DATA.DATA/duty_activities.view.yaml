@@ -1,0 +1,57 @@
+# Reference this view as cdc_test_data_data__duty_activities
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: DUTY_ACTIVITIES
+
+dimensions:
+  dty_act_id:
+    sql: '"DTY_ACT_ID"'
+    format: ID
+
+  duty_id:
+    sql: '"DUTY_ID"'
+    format: ID
+
+  dty_act_start_time:
+    sql: '"DTY_ACT_START_TIME"'
+
+  dty_act_end_time:
+    sql: '"DTY_ACT_END_TIME"'
+
+  dty_act_type:
+    sql: '"DTY_ACT_TYPE"'
+
+  dty_act_category:
+    sql: '"DTY_ACT_CATEGORY"'
+
+  start_ts_id:
+    sql: '"START_TS_ID"'
+    format: ID
+
+  end_ts_id:
+    sql: '"END_TS_ID"'
+    format: ID
+
+  dty_act_start_place:
+    sql: '"DTY_ACT_START_PLACE"'
+
+  dty_act_end_place:
+    sql: '"DTY_ACT_END_PLACE"'
+
+  dty_act_start_relief_type:
+    sql: '"DTY_ACT_START_RELIEF_TYPE"'
+
+  dty_act_end_relief_type:
+    sql: '"DTY_ACT_END_RELIEF_TYPE"'
+
+  block_id:
+    sql: '"BLOCK_ID"'
+    format: ID
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

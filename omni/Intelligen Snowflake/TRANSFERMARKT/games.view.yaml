@@ -1,0 +1,97 @@
+# Reference this view as transfermarkt__games
+schema: TRANSFERMARKT
+table_name: GAMES
+
+dimensions:
+  game_id:
+    sql: '"GAME_ID"'
+    format: ID
+
+  competition_id:
+    sql: '"COMPETITION_ID"'
+    format: ID
+
+  season:
+    sql: '"SEASON"'
+
+  round:
+    sql: '"ROUND"'
+    label: Match Round
+    synonyms: [ matchday, gameweek, fixture round ]
+    ai_context: Matchday or round within the competition (e.g., 'Matchday 1',
+      'Quarter-finals').
+
+  date:
+    sql: '"DATE"'
+    synonyms: [ match date, fixture date, kickoff date ]
+
+  home_club_id:
+    sql: '"HOME_CLUB_ID"'
+    format: ID
+
+  away_club_id:
+    sql: '"AWAY_CLUB_ID"'
+    format: ID
+
+  home_club_goals:
+    sql: '"HOME_CLUB_GOALS"'
+
+  away_club_goals:
+    sql: '"AWAY_CLUB_GOALS"'
+
+  home_club_position:
+    sql: '"HOME_CLUB_POSITION"'
+    ai_context: League table position of the home club at the time of the match.
+
+  away_club_position:
+    sql: '"AWAY_CLUB_POSITION"'
+    ai_context: League table position of the away club at the time of the match.
+
+  home_club_manager_name:
+    sql: '"HOME_CLUB_MANAGER_NAME"'
+
+  away_club_manager_name:
+    sql: '"AWAY_CLUB_MANAGER_NAME"'
+
+  stadium:
+    sql: '"STADIUM"'
+
+  attendance:
+    sql: '"ATTENDANCE"'
+
+  referee:
+    sql: '"REFEREE"'
+
+  url:
+    sql: '"URL"'
+    tags: [ hide_from_ai ]
+    hidden: true
+
+  home_club_formation:
+    sql: '"HOME_CLUB_FORMATION"'
+
+  away_club_formation:
+    sql: '"AWAY_CLUB_FORMATION"'
+
+  home_club_name:
+    sql: '"HOME_CLUB_NAME"'
+
+  away_club_name:
+    sql: '"AWAY_CLUB_NAME"'
+
+  kick_off_time:
+    sql: '"KICK_OFF_TIME"'
+
+  aggregate:
+    sql: '"AGGREGATE"'
+    ai_context: Aggregate score for two-legged ties (e.g., '3-2'). Null for
+      single-leg matches.
+
+measures:
+  count:
+    aggregate_type: count
+
+ai_context: One row per match. home_club_goals and away_club_goals are the final
+  score. home_club_position and away_club_position are league table positions at
+  time of match. aggregate is the combined score for two-legged ties (null for
+  single-leg matches).

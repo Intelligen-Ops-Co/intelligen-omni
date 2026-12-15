@@ -1,0 +1,17 @@
+# Reference this view as omni_dbt__orders_time_spine__metricflow_time_spine
+# View is defined in the semantic view ORDERS_TIME_SPINE in the data warehouse
+schema_label: ""
+
+schema: omni_dbt
+folder: DBT_SEMANTIC/orders_time_spine
+table_name: METRICFLOW_TIME_SPINE
+
+dimensions:
+  date_day:
+    # Dimension is defined in the semantic view ORDERS_TIME_SPINE in the data warehouse
+    sql: '"DATE_DAY"'
+    primary_key: true
+
+measures:
+  count:
+    aggregate_type: count

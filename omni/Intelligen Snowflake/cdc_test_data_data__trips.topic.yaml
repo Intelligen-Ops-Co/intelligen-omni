@@ -1,0 +1,11 @@
+# this is the cdc_test_data_data__trips topic
+joins:
+  cdc_test_data_data__trip_stops: {}
+
+relationships:
+  - join_from_view: cdc_test_data_data__trips
+    join_to_view: cdc_test_data_data__trip_stops
+    join_type: always_left
+    on_sql: ${cdc_test_data_data__trips.trip_id} =
+      ${cdc_test_data_data__trip_stops.trip_id}
+    relationship_type: one_to_many

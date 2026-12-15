@@ -1,0 +1,31 @@
+# Reference this view as cdc_test_data_data__stops
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: STOPS
+
+dimensions:
+  stop_id:
+    sql: '"STOP_ID"'
+    format: ID
+    primary_key: true
+
+  place_id:
+    sql: '"PLACE_ID"'
+    format: ID
+
+  stop_name:
+    sql: '"STOP_NAME"'
+
+  stop_latitude:
+    sql: '"STOP_LATITUDE"'
+
+  stop_longitude:
+    sql: '"STOP_LONGITUDE"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

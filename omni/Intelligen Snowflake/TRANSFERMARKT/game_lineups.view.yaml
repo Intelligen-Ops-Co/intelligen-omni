@@ -1,0 +1,43 @@
+# Reference this view as transfermarkt__game_lineups
+schema: TRANSFERMARKT
+table_name: GAME_LINEUPS
+
+dimensions:
+  game_lineups_id:
+    sql: '"GAME_LINEUPS_ID"'
+    format: ID
+    primary_key: true
+
+  date:
+    sql: '"DATE"'
+
+  game_id:
+    sql: '"GAME_ID"'
+    format: ID
+
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  club_id:
+    sql: '"CLUB_ID"'
+    format: ID
+
+  player_name:
+    sql: '"PLAYER_NAME"'
+
+  type:
+    sql: '"TYPE"'
+
+  position:
+    sql: '"POSITION"'
+
+  number:
+    sql: '"NUMBER"'
+
+  team_captain:
+    sql: '"TEAM_CAPTAIN"'
+
+measures:
+  count:
+    aggregate_type: count

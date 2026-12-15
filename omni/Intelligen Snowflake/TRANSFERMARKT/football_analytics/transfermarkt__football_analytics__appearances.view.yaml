@@ -1,0 +1,125 @@
+# Reference this view as transfermarkt__football_analytics__appearances
+# View is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+description: Individual player appearances in games
+
+schema: TRANSFERMARKT
+folder: TRANSFERMARKT/football_analytics
+table_name: APPEARANCES
+
+dimensions:
+  appearance_id:
+    sql: '"APPEARANCE_ID"'
+    format: ID
+    primary_key: true
+
+  game_id:
+    sql: '"GAME_ID"'
+    format: ID
+
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  player_club_id:
+    sql: '"PLAYER_CLUB_ID"'
+    format: ID
+
+  player_current_club_id:
+    sql: '"PLAYER_CURRENT_CLUB_ID"'
+    format: ID
+
+  date:
+    sql: '"DATE"'
+
+  player_name:
+    sql: '"PLAYER_NAME"'
+
+  competition_id:
+    sql: '"COMPETITION_ID"'
+    format: ID
+
+  yellow_cards:
+    sql: '"YELLOW_CARDS"'
+
+  red_cards:
+    sql: '"RED_CARDS"'
+
+  goals:
+    sql: '"GOALS"'
+
+  assists:
+    sql: '"ASSISTS"'
+
+  minutes_played:
+    sql: '"MINUTES_PLAYED"'
+
+  assists_made:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"ASSISTS"'
+
+  cards_red:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"RED_CARDS"'
+
+  cards_yellow:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"YELLOW_CARDS"'
+
+  goals_scored:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"GOALS"'
+
+  minutes_on_field:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"MINUTES_PLAYED"'
+
+  appearance_match_date:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"DATE"'
+    description: Date of the appearance
+    synonyms: [ appearance date, game date ]
+
+  appearance_player_name:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"PLAYER_NAME"'
+    description: Player name of the appearance
+    synonyms: [ appearance player name ]
+
+measures:
+  count:
+    aggregate_type: count
+
+  appearances_total_assists:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: SUM("ASSISTS_MADE")
+    description: Total assists across all appearances
+
+  appearances_total_goals:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: SUM("GOALS_SCORED")
+    description: Total goals scored across all appearances
+
+  appearance_count:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: COUNT("APPEARANCE_ID")
+    description: Number of game appearances
+
+  average_goals_per_game:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: AVG("GOALS_SCORED")
+    description: Average goals per game appearance
+
+  total_minutes:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: SUM("MINUTES_ON_FIELD")
+    description: Total minutes played
+
+  total_red_cards:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: SUM("CARDS_RED")
+    description: Total red cards received
+
+  total_yellow_cards:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: SUM("CARDS_YELLOW")
+    description: Total yellow cards received

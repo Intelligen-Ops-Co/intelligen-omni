@@ -1,0 +1,359 @@
+# Topic is generated from the semantic view OMNI.DBT_SEMANTIC.JAFFLE_SHOP_SEMANTIC_VW
+semantic_view: OMNI.DBT_SEMANTIC.JAFFLE_SHOP_SEMANTIC_VW
+label: Jaffle Shop Semantic Vw
+description: Jaffle Shop semantic view — full coverage of orders, customers,
+  products, locations and supplies
+
+views:
+  dbt_semantic__jaffle_shop_semantic_vw__customers:
+    label: Customers
+    description: Customer grain mart with lifetime metrics
+
+    schema: DBT_MARTS
+    table_name: CUSTOMERS
+
+    dimensions:
+      customer_id:
+        sql: '"CUSTOMER_ID"'
+        description: Unique customer identifier
+        primary_key: true
+        synonyms: [ client_id, buyer_id ]
+
+      customer_name:
+        sql: '"CUSTOMER_NAME"'
+        description: Full name of the customer
+        synonyms: [ client_name, buyer_name ]
+
+      customer_type:
+        sql: '"CUSTOMER_TYPE"'
+        description: Whether the customer is new or returning
+        synonyms: [ new or returning, customer segment ]
+
+      first_ordered_at:
+        sql: '"FIRST_ORDERED_AT"'
+        description: Timestamp of the customer's first order
+        synonyms: [ first order date, acquisition date ]
+
+      last_ordered_at:
+        sql: '"LAST_ORDERED_AT"'
+        description: Timestamp of the customer's most recent order
+        synonyms: [ most recent order, last purchase date ]
+
+      count_lifetime_orders:
+        sql: '"COUNT_LIFETIME_ORDERS"'
+        description: Total number of orders the customer has placed
+
+      lifetime_spend:
+        sql: '"LIFETIME_SPEND"'
+        description: Gross lifetime spend inclusive of tax
+
+      lifetime_spend_pretax:
+        sql: '"LIFETIME_SPEND_PRETAX"'
+        description: Sum of all pre-tax order subtotals for the customer
+
+      lifetime_tax_paid:
+        sql: '"LIFETIME_TAX_PAID"'
+        description: Sum of all tax paid across all customer orders
+
+    measures:
+      customer_count:
+        sql: COUNT(DISTINCT
+          ${dbt_semantic__jaffle_shop_semantic_vw__customers.customer_id})
+        description: Number of unique customers
+        synonyms: [ number of customers, unique customers ]
+
+      total_lifetime_orders_sum:
+        sql: SUM(${dbt_semantic__jaffle_shop_semantic_vw__customers.count_lifetime_orders})
+        description: Total count of lifetime orders across all customers
+        synonyms: [ lifetime orders, count lifetime orders ]
+
+      total_lifetime_spend_pretax_sum:
+        sql: SUM(${dbt_semantic__jaffle_shop_semantic_vw__customers.lifetime_spend_pretax})
+        description: Total customer lifetime spend before tax
+        synonyms: [ ltv pre-tax, lifetime spend before tax ]
+
+      total_lifetime_spend_sum:
+        sql: SUM(${dbt_semantic__jaffle_shop_semantic_vw__customers.lifetime_spend})
+        description: Gross lifetime spend across all customers inclusive of tax
+        synonyms: [ ltv, lifetime value ]
+
+  dbt_semantic__jaffle_shop_semantic_vw__locations:
+    label: Locations
+    description: Store location dimension table
+
+    schema: DBT_MARTS
+    table_name: LOCATIONS
+
+    dimensions:
+      location_id:
+        sql: '"LOCATION_ID"'
+        description: Unique store location identifier
+        primary_key: true
+
+      location_name:
+        sql: '"LOCATION_NAME"'
+        description: Name of the store location
+        synonyms: [ store_name, store ]
+
+      opened_date:
+        sql: '"OPENED_DATE"'
+        description: Date the location opened
+        synonyms: [ store open date, opening date ]
+
+      tax_rate:
+        sql: '"TAX_RATE"'
+        description: Tax rate for the location
+
+    measures:
+      avg_tax_rate:
+        sql: AVG(${dbt_semantic__jaffle_shop_semantic_vw__locations.tax_rate})
+        description: Average tax rate across locations
+        synonyms: [ average tax rate, tax rate ]
+
+  dbt_semantic__jaffle_shop_semantic_vw__orders:
+    label: Orders
+    description: Order fact table, one row per order
+
+    schema: DBT_MARTS
+    table_name: ORDERS
+
+    dimensions:
+      customer_order_number:
+        sql: '"CUSTOMER_ORDER_NUMBER"'
+        description: The nth order for this customer (1 = first order)
+
+      is_drink_order:
+        sql: '"IS_DRINK_ORDER"'
+        description: Whether the order contained any drink items
+
+      is_food_order:
+        sql: '"IS_FOOD_ORDER"'
+        description: Whether the order contained any food items
+
+      ordered_at:
+        sql: '"ORDERED_AT"'
+        description: Timestamp when the order was placed
+        synonyms: [ order_date, purchase_date, sale_date ]
+
+      order_id:
+        sql: '"ORDER_ID"'
+        description: Unique order identifier
+        primary_key: true
+
+      order_cost_fact:
+        sql: '"ORDER_COST"'
+        description: Sum of supply costs to fulfill the order
+
+      order_total_fact:
+        sql: '"ORDER_TOTAL"'
+        description: Total order amount including tax
+
+      tax_paid_fact:
+        sql: '"TAX_PAID"'
+        description: Tax portion of the order total
+
+      customer_id:
+        sql: '"CUSTOMER_ID"'
+        hidden: true
+
+      location_id:
+        sql: '"LOCATION_ID"'
+        hidden: true
+
+    measures:
+      order_cost_sum:
+        sql: SUM(${dbt_semantic__jaffle_shop_semantic_vw__orders.order_cost_fact})
+        description: Total supply cost to fulfill all orders
+        synonyms: [ cost of goods, cogs ]
+
+      order_count:
+        sql: COUNT(${dbt_semantic__jaffle_shop_semantic_vw__orders.order_id})
+        description: Total number of orders placed
+        synonyms: [ number of orders, orders placed, orders ]
+
+      order_total_sum:
+        sql: SUM(${dbt_semantic__jaffle_shop_semantic_vw__orders.order_total_fact})
+        description: Sum of all order totals including tax
+        synonyms: [ total order value, gross revenue ]
+
+      tax_paid_sum:
+        sql: SUM(${dbt_semantic__jaffle_shop_semantic_vw__orders.tax_paid_fact})
+        description: Total tax collected across all orders
+        synonyms: [ total tax ]
+
+  dbt_semantic__jaffle_shop_semantic_vw__order_items:
+    label: Order Items
+    description: Line items within each order
+
+    schema: DBT_MARTS
+    table_name: ORDER_ITEMS
+
+    dimensions:
+      is_drink_item:
+        sql: '"IS_DRINK_ITEM"'
+        description: Whether this line item is a drink item
+
+      is_food_item:
+        sql: '"IS_FOOD_ITEM"'
+        description: Whether this line item is a food item
+
+      order_item_id:
+        sql: '"ORDER_ITEM_ID"'
+        description: Unique order item identifier
+        primary_key: true
+
+      product_price:
+        sql: '"PRODUCT_PRICE"'
+        description: Price of the product at time of order
+
+      order_id:
+        sql: '"ORDER_ID"'
+        hidden: true
+
+      product_id:
+        sql: '"PRODUCT_ID"'
+        hidden: true
+
+    measures:
+      drink_revenue_sum:
+        sql: SUM(CASE WHEN
+          ${dbt_semantic__jaffle_shop_semantic_vw__order_items.is_drink_item}
+          THEN
+          ${dbt_semantic__jaffle_shop_semantic_vw__order_items.product_price}
+          ELSE 0 END)
+        description: Revenue from drink items only
+        synonyms: [ drink sales ]
+
+      food_revenue_sum:
+        sql: SUM(CASE WHEN
+          ${dbt_semantic__jaffle_shop_semantic_vw__order_items.is_food_item}
+          THEN
+          ${dbt_semantic__jaffle_shop_semantic_vw__order_items.product_price}
+          ELSE 0 END)
+        description: Revenue from food items only
+        synonyms: [ food sales ]
+
+      revenue_sum:
+        sql: SUM(${dbt_semantic__jaffle_shop_semantic_vw__order_items.product_price})
+        description: Sum of product revenue across all order items, excludes tax
+        synonyms: [ revenue, sales ]
+
+  dbt_semantic__jaffle_shop_semantic_vw__products:
+    label: Products
+    description: Product dimension table
+
+    schema: DBT_MARTS
+    table_name: PRODUCTS
+
+    dimensions:
+      product_description:
+        sql: '"PRODUCT_DESCRIPTION"'
+        description: Description of the product
+
+      product_id:
+        sql: '"PRODUCT_ID"'
+        description: Unique product identifier
+        primary_key: true
+
+      product_is_drink:
+        sql: '"IS_DRINK_ITEM"'
+        description: Whether this product is a drink item
+
+      product_is_food:
+        sql: '"IS_FOOD_ITEM"'
+        description: Whether this product is a food item
+
+      product_name:
+        sql: '"PRODUCT_NAME"'
+        description: Name of the product
+        synonyms: [ item_name, product ]
+
+      product_price:
+        sql: '"PRODUCT_PRICE"'
+        description: Listed price of the product
+
+      product_type:
+        sql: '"PRODUCT_TYPE"'
+        description: Type or category of the product
+        synonyms: [ category, product_category ]
+
+  dbt_semantic__jaffle_shop_semantic_vw__supplies:
+    label: Supplies
+    description: Supply items, one row per supply-product combination
+
+    schema: DBT_MARTS
+    table_name: SUPPLIES
+
+    dimensions:
+      is_perishable_supply:
+        sql: '"IS_PERISHABLE_SUPPLY"'
+        description: Whether the supply is perishable
+        synonyms: [ perishable, is_perishable ]
+
+      supply_id:
+        sql: '"SUPPLY_ID"'
+        description: Supply identifier
+
+      supply_name:
+        sql: '"SUPPLY_NAME"'
+        description: Name of the supply item
+
+      supply_uuid:
+        sql: '"SUPPLY_UUID"'
+        description: Unique supply-product combination identifier
+        primary_key: true
+
+      supply_cost:
+        sql: '"SUPPLY_COST"'
+        description: Unit cost of the supply item
+
+      product_id:
+        sql: '"PRODUCT_ID"'
+        hidden: true
+
+    measures:
+      total_supply_cost_sum:
+        sql: SUM(${dbt_semantic__jaffle_shop_semantic_vw__supplies.supply_cost})
+        description: Total cost of all supply items
+        synonyms: [ supply spend, supply cost ]
+
+relationships:
+  - join_from_view: dbt_semantic__jaffle_shop_semantic_vw__orders
+    join_to_view: dbt_semantic__jaffle_shop_semantic_vw__customers
+    join_type: always_left
+    on_sql: ${dbt_semantic__jaffle_shop_semantic_vw__orders.customer_id} =
+      ${dbt_semantic__jaffle_shop_semantic_vw__customers.customer_id}
+    relationship_type: many_to_one
+
+  - join_from_view: dbt_semantic__jaffle_shop_semantic_vw__orders
+    join_to_view: dbt_semantic__jaffle_shop_semantic_vw__locations
+    join_type: always_left
+    on_sql: ${dbt_semantic__jaffle_shop_semantic_vw__orders.location_id} =
+      ${dbt_semantic__jaffle_shop_semantic_vw__locations.location_id}
+    relationship_type: many_to_one
+
+  - join_from_view: dbt_semantic__jaffle_shop_semantic_vw__order_items
+    join_to_view: dbt_semantic__jaffle_shop_semantic_vw__orders
+    join_type: always_left
+    on_sql: ${dbt_semantic__jaffle_shop_semantic_vw__order_items.order_id} =
+      ${dbt_semantic__jaffle_shop_semantic_vw__orders.order_id}
+    relationship_type: many_to_one
+
+  - join_from_view: dbt_semantic__jaffle_shop_semantic_vw__order_items
+    join_to_view: dbt_semantic__jaffle_shop_semantic_vw__products
+    join_type: always_left
+    on_sql: ${dbt_semantic__jaffle_shop_semantic_vw__order_items.product_id} =
+      ${dbt_semantic__jaffle_shop_semantic_vw__products.product_id}
+    relationship_type: many_to_one
+
+  - join_from_view: dbt_semantic__jaffle_shop_semantic_vw__supplies
+    join_to_view: dbt_semantic__jaffle_shop_semantic_vw__products
+    join_type: always_left
+    on_sql: ${dbt_semantic__jaffle_shop_semantic_vw__supplies.product_id} =
+      ${dbt_semantic__jaffle_shop_semantic_vw__products.product_id}
+    relationship_type: many_to_one
+
+ai_context: |-
+  Use these instructions for question categorization: test 123
+
+  Use these instructions for SQL generation: test 123

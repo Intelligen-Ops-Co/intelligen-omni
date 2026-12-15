@@ -1,0 +1,82 @@
+# Reference this view as transfermarkt__transfer_market_overview__transfers
+# View is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+schema: TRANSFERMARKT
+folder: TRANSFERMARKT/transfer_market_overview
+table_name: TRANSFERS
+
+dimensions:
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  transfer_date:
+    sql: '"TRANSFER_DATE"'
+
+  transfer_season:
+    sql: '"TRANSFER_SEASON"'
+
+  from_club_id:
+    sql: '"FROM_CLUB_ID"'
+    format: ID
+
+  to_club_id:
+    sql: '"TO_CLUB_ID"'
+    format: ID
+
+  from_club_name:
+    sql: '"FROM_CLUB_NAME"'
+
+  to_club_name:
+    sql: '"TO_CLUB_NAME"'
+
+  transfer_fee:
+    sql: '"TRANSFER_FEE"'
+
+  market_value_in_eur:
+    sql: '"MARKET_VALUE_IN_EUR"'
+
+  player_name:
+    sql: '"PLAYER_NAME"'
+
+  fee:
+    # Dimension is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+    sql: '"TRANSFER_FEE"'
+
+  value_at_transfer:
+    # Dimension is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+    sql: '"MARKET_VALUE_IN_EUR"'
+
+  season:
+    # Dimension is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+    sql: '"TRANSFER_SEASON"'
+    description: Transfer season
+
+  transfer_date_dim:
+    # Dimension is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+    sql: '"TRANSFER_DATE"'
+    description: Date of transfer
+
+measures:
+  count:
+    aggregate_type: count
+
+  avg_fee:
+    # Measure is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+    sql: AVG("FEE")
+    description: Average transfer fee
+
+  total_fees:
+    # Measure is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+    sql: SUM("FEE")
+    description: Total transfer fees
+
+  transfer_count:
+    # Measure is defined in the semantic view TRANSFER_MARKET_OVERVIEW in the data warehouse
+    sql: COUNT("PLAYER_ID")
+    description: Number of transfers
+
+custom_compound_primary_key_sql:
+  [
+    "${transfermarkt__transfer_market_overview__transfers.player_id}",
+    "${transfermarkt__transfer_market_overview__transfers.transfer_date}"
+  ]

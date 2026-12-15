@@ -1,0 +1,40 @@
+# Reference this view as cdc_test_data_data__block_activities
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: BLOCK_ACTIVITIES
+
+dimensions:
+  block_act_id:
+    sql: '"BLOCK_ACT_ID"'
+    format: ID
+
+  block_id:
+    sql: '"BLOCK_ID"'
+    format: ID
+
+  trip_id:
+    sql: '"TRIP_ID"'
+    format: ID
+
+  block_act_type:
+    sql: '"BLOCK_ACT_TYPE"'
+
+  block_act_start_time:
+    sql: '"BLOCK_ACT_START_TIME"'
+
+  block_act_end_time:
+    sql: '"BLOCK_ACT_END_TIME"'
+
+  block_act_start_place:
+    sql: '"BLOCK_ACT_START_PLACE"'
+
+  block_act_end_place:
+    sql: '"BLOCK_ACT_END_PLACE"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

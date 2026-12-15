@@ -1,0 +1,60 @@
+# Reference this view as transfermarkt__football_analytics__competitions
+# View is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+description: Competition and league information
+
+schema: TRANSFERMARKT
+folder: TRANSFERMARKT/football_analytics
+table_name: COMPETITIONS
+
+dimensions:
+  competition_id:
+    sql: '"COMPETITION_ID"'
+    format: ID
+    primary_key: true
+
+  competition_code:
+    sql: '"COMPETITION_CODE"'
+
+  name:
+    sql: '"NAME"'
+
+  sub_type:
+    sql: '"SUB_TYPE"'
+
+  type:
+    sql: '"TYPE"'
+
+  country_id:
+    sql: '"COUNTRY_ID"'
+    format: ID
+
+  country_name:
+    sql: '"COUNTRY_NAME"'
+
+  domestic_league_code:
+    sql: '"DOMESTIC_LEAGUE_CODE"'
+
+  confederation:
+    sql: '"CONFEDERATION"'
+
+  url:
+    sql: '"URL"'
+
+  is_major_national_league:
+    sql: '"IS_MAJOR_NATIONAL_LEAGUE"'
+
+  competition_country:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"COUNTRY_NAME"'
+    description: Country of the competition
+    synonyms: [ country, nation ]
+
+  competition_name:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"NAME"'
+    description: Name of the competition
+    synonyms: [ league name, tournament name ]
+
+measures:
+  count:
+    aggregate_type: count

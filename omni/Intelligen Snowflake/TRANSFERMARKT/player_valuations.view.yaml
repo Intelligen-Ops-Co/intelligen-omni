@@ -1,0 +1,38 @@
+# Reference this view as transfermarkt__player_valuations
+schema: TRANSFERMARKT
+table_name: PLAYER_VALUATIONS
+
+dimensions:
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  date:
+    sql: '"DATE"'
+
+  market_value_in_eur:
+    sql: '"MARKET_VALUE_IN_EUR"'
+    label: Market Value (EUR)
+    ai_context: Player's market value in EUR at this specific valuation date. For
+      current value, use players.market_value_in_eur.
+
+  current_club_name:
+    sql: '"CURRENT_CLUB_NAME"'
+
+  current_club_id:
+    sql: '"CURRENT_CLUB_ID"'
+    format: ID
+
+  player_club_domestic_competition_id:
+    sql: '"PLAYER_CLUB_DOMESTIC_COMPETITION_ID"'
+    format: ID
+    hidden: true
+
+measures:
+  count:
+    aggregate_type: count
+
+ai_context: One row per player per valuation date — a time series of market
+  values. Use date to filter to a specific point in time. market_value_in_eur is
+  the valuation at that date. For the current value, use
+  players.market_value_in_eur instead.

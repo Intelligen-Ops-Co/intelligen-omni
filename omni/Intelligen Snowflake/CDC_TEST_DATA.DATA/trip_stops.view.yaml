@@ -1,0 +1,47 @@
+# Reference this view as cdc_test_data_data__trip_stops
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: TRIP_STOPS
+
+dimensions:
+  ts_id:
+    sql: '"TS_ID"'
+    format: ID
+    primary_key: true
+
+  trip_id:
+    sql: '"TRIP_ID"'
+    format: ID
+
+  ts_seq:
+    sql: '"TS_SEQ"'
+
+  stop_id:
+    sql: '"STOP_ID"'
+    format: ID
+
+  ts_arrival_time:
+    sql: '"TS_ARRIVAL_TIME"'
+
+  ts_departure_time:
+    sql: '"TS_DEPARTURE_TIME"'
+
+  ts_distance:
+    sql: '"TS_DISTANCE"'
+
+  ts_is_timing_point:
+    sql: '"TS_IS_TIMING_POINT"'
+
+  ts_boarding_allowed:
+    sql: '"TS_BOARDING_ALLOWED"'
+
+  ts_alighting_allowed:
+    sql: '"TS_ALIGHTING_ALLOWED"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

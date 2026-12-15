@@ -1,0 +1,21 @@
+# Reference this view as cdc_test_data_data__block_vtas
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: BLOCK_VTAS
+
+dimensions:
+  block_id:
+    sql: '"BLOCK_ID"'
+    format: ID
+
+  vta_id:
+    sql: '"VTA_ID"'
+    format: ID
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

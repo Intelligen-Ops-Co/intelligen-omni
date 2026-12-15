@@ -1,0 +1,24 @@
+# Reference this view as cdc_test_data_data__depots
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: DEPOTS
+
+dimensions:
+  garaget_id:
+    sql: '"GARAGET_ID"'
+    format: ID
+
+  place_id:
+    sql: '"PLACE_ID"'
+    format: ID
+
+  garage_name:
+    sql: '"GARAGE_NAME"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

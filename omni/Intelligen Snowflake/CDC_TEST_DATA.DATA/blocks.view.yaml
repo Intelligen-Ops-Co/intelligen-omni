@@ -1,0 +1,52 @@
+# Reference this view as cdc_test_data_data__blocks
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: BLOCKS
+
+dimensions:
+  block_id:
+    sql: '"BLOCK_ID"'
+    format: ID
+
+  block_calendar_id:
+    sql: '"BLOCK_CALENDAR_ID"'
+    format: ID
+
+  block_number:
+    sql: '"BLOCK_NUMBER"'
+
+  block_operating_days:
+    sql: '"BLOCK_OPERATING_DAYS"'
+
+  garage_id:
+    sql: '"GARAGE_ID"'
+    format: ID
+
+  block_start_place:
+    sql: '"BLOCK_START_PLACE"'
+
+  block_end_place:
+    sql: '"BLOCK_END_PLACE"'
+
+  block_start_time:
+    sql: '"BLOCK_START_TIME"'
+
+  block_end_time:
+    sql: '"BLOCK_END_TIME"'
+
+  block_vehicle_group:
+    sql: '"BLOCK_VEHICLE_GROUP"'
+
+  block_min_gar_time:
+    sql: '"BLOCK_MIN_GAR_TIME"'
+
+  block_vehicle_schedule:
+    sql: '"BLOCK_VEHICLE_SCHEDULE"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

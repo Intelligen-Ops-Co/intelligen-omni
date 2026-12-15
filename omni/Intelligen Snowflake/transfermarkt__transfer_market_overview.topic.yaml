@@ -1,0 +1,121 @@
+# Topic is generated from the semantic view OMNI.TRANSFERMARKT.TRANSFER_MARKET_OVERVIEW
+semantic_view: OMNI.TRANSFERMARKT.TRANSFER_MARKET_OVERVIEW
+label: Transfer Market Overview
+description: Simple transfer market overview for players, clubs, and transfers
+
+views:
+  transfermarkt__transfer_market_overview__clubs:
+    label: Clubs
+
+    schema: TRANSFERMARKT
+    table_name: CLUBS
+
+    dimensions:
+      club_name:
+        sql: '"NAME"'
+        description: Club name
+
+      league:
+        sql: '"DOMESTIC_COMPETITION_ID"'
+        description: Domestic league ID
+
+      club_id:
+        sql: '"CLUB_ID"'
+        hidden: true
+        primary_key: true
+
+  transfermarkt__transfer_market_overview__players:
+    label: Players
+
+    schema: TRANSFERMARKT
+    table_name: PLAYERS
+
+    dimensions:
+      nationality:
+        sql: '"COUNTRY_OF_CITIZENSHIP"'
+        description: Player nationality
+
+      player_name:
+        sql: '"NAME"'
+        description: Player name
+
+      player_position:
+        sql: '"POSITION"'
+        description: Playing position
+
+      player_id:
+        sql: '"PLAYER_ID"'
+        hidden: true
+        primary_key: true
+
+      current_club_id:
+        sql: '"CURRENT_CLUB_ID"'
+        hidden: true
+
+    measures:
+      player_count:
+        sql: COUNT(${transfermarkt__transfer_market_overview__players.player_id})
+        description: Number of players
+
+  transfermarkt__transfer_market_overview__transfers:
+    label: Transfers
+
+    schema: TRANSFERMARKT
+    table_name: TRANSFERS
+
+    dimensions:
+      fee:
+        sql: '"TRANSFER_FEE"'
+
+      value_at_transfer:
+        sql: '"MARKET_VALUE_IN_EUR"'
+
+      season:
+        sql: '"TRANSFER_SEASON"'
+        description: Transfer season
+
+      transfer_date_dim:
+        sql: ${transfermarkt__transfer_market_overview__transfers.transfer_date}
+        description: Date of transfer
+
+      player_id:
+        sql: '"PLAYER_ID"'
+        hidden: true
+
+      transfer_date:
+        sql: '"TRANSFER_DATE"'
+        hidden: true
+
+    measures:
+      avg_fee:
+        sql: AVG(${transfermarkt__transfer_market_overview__transfers.fee})
+        description: Average transfer fee
+
+      total_fees:
+        sql: SUM(${transfermarkt__transfer_market_overview__transfers.fee})
+        description: Total transfer fees
+
+      transfer_count:
+        sql: COUNT(${transfermarkt__transfer_market_overview__transfers.player_id})
+        description: Number of transfers
+
+    custom_compound_primary_key_sql:
+      [
+        "${transfermarkt__transfer_market_overview__transfers.player_id}",
+        "${transfermarkt__transfer_market_overview__transfers.transfer_date}"
+      ]
+
+relationships:
+  - join_from_view: transfermarkt__transfer_market_overview__players
+    join_to_view: transfermarkt__transfer_market_overview__clubs
+    join_type: always_left
+    on_sql: ${transfermarkt__transfer_market_overview__players.current_club_id} =
+      ${transfermarkt__transfer_market_overview__clubs.club_id}
+    relationship_type: many_to_one
+
+  - join_from_view: transfermarkt__transfer_market_overview__transfers
+    join_to_view: transfermarkt__transfer_market_overview__players
+    join_type: always_left
+    on_sql: ${transfermarkt__transfer_market_overview__transfers.player_id} =
+      ${transfermarkt__transfer_market_overview__players.player_id}
+    relationship_type: many_to_one

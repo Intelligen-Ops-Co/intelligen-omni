@@ -1,0 +1,26 @@
+# Reference this view as cdc_test_data_data__export
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: EXPORT
+
+dimensions:
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+    primary_key: true
+
+  activation_date:
+    sql: '"ACTIVATION_DATE"'
+
+  expiry_date:
+    sql: '"EXPIRY_DATE"'
+
+  source:
+    sql: '"SOURCE"'
+
+  generation_date:
+    sql: '"GENERATION_DATE"'
+
+measures:
+  count:
+    aggregate_type: count

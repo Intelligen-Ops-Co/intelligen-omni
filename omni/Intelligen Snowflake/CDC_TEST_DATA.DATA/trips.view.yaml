@@ -1,0 +1,60 @@
+# Reference this view as cdc_test_data_data__trips
+description: This is a view containing public transport trips.
+
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: TRIPS
+
+dimensions:
+  trip_id:
+    sql: '"TRIP_ID"'
+    format: ID
+    primary_key: true
+
+  trip_calendar_id:
+    sql: '"TRIP_CALENDAR_ID"'
+    format: ID
+
+  trip_number:
+    sql: '"TRIP_NUMBER"'
+
+  trip_type:
+    sql: '"TRIP_TYPE"'
+
+  trip_service_type:
+    sql: '"TRIP_SERVICE_TYPE"'
+
+  trip_route:
+    sql: '"TRIP_ROUTE"'
+
+  trip_route_type:
+    sql: '"TRIP_ROUTE_TYPE"'
+
+  trip_route_contract:
+    sql: '"TRIP_ROUTE_CONTRACT"'
+
+  trip_variant:
+    sql: '"TRIP_VARIANT"'
+
+  trip_direction:
+    sql: '"TRIP_DIRECTION"'
+
+  trip_duration:
+    sql: '"TRIP_DURATION"'
+
+  trip_distance:
+    sql: '"TRIP_DISTANCE"'
+
+  trip_operating_days:
+    sql: '"TRIP_OPERATING_DAYS"'
+
+  trp_vehcile_schedule:
+    sql: '"TRP_VEHCILE_SCHEDULE"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

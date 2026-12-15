@@ -1,0 +1,56 @@
+# Reference this view as omni_dbt_dbt_marts__supplies
+label: Supplies
+schema_label: ""
+
+schema: omni_dbt_dbt_marts
+table_name: SUPPLIES
+
+dimensions:
+  supply_uuid:
+    sql: '"SUPPLY_UUID"'
+    primary_key: true
+
+  supply_id:
+    sql: '"SUPPLY_ID"'
+    format: ID
+
+  product_id:
+    sql: '"PRODUCT_ID"'
+    format: ID
+
+  supply_name:
+    sql: '"SUPPLY_NAME"'
+
+  supply_cost:
+    sql: '"SUPPLY_COST"'
+
+  is_perishable_supply:
+    sql: '"IS_PERISHABLE_SUPPLY"'
+
+  _entity_supply:
+    # Entity is defined in the 'supplies' dbt semantic model (models/jaffle_shop/marts/supplies.yml)
+    sql: ${omni_dbt_dbt_marts__supplies.supply_uuid}
+    hidden: true
+
+measures:
+  count:
+    aggregate_type: count
+
+#The info below was pulled from your dbt repository and is read-only.
+dbt:
+  name: supplies
+  target_schema: DBT_MARTS
+  config:
+    schema: dbt_marts
+    materialized: table
+  code: |-
+    with
+
+    supplies as (
+
+        select * from {{ ref('stg_supplies') }}
+
+    )
+
+    select * from supplies
+  referenced_by: [ jaffle_shop_semantic_vw ]

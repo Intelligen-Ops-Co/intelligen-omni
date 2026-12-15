@@ -1,0 +1,56 @@
+# Reference this view as cdc_test_data_data__crew_schedules
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: CREW_SCHEDULES
+
+dimensions:
+  csc_id:
+    sql: '"CSC_ID"'
+    format: ID
+
+  csc_name:
+    sql: '"CSC_NAME"'
+
+  csc_type:
+    sql: '"CSC_TYPE"'
+
+  csc_scenario:
+    sql: '"CSC_SCENARIO"'
+
+  csc_booking:
+    sql: '"CSC_BOOKING"'
+
+  csc_scheduling_unit:
+    sql: '"CSC_SCHEDULING_UNIT"'
+
+  csc_scheduling_unit_type:
+    sql: '"CSC_SCHEDULING_UNIT_TYPE"'
+
+  csc_production_phase:
+    sql: '"CSC_PRODUCTION_PHASE"'
+
+  csc_parameter_version:
+    sql: '"CSC_PARAMETER_VERSION"'
+
+  csc_rule_version:
+    sql: '"CSC_RULE_VERSION"'
+
+  csc_duty_type_version:
+    sql: '"CSC_DUTY_TYPE_VERSION"'
+
+  csc_garage_usage_version:
+    sql: '"CSC_GARAGE_USAGE_VERSION"'
+
+  csc_sign_time_version:
+    sql: '"CSC_SIGN_TIME_VERSION"'
+
+  csc_relief_opportunity_version:
+    sql: '"CSC_RELIEF_OPPORTUNITY_VERSION"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

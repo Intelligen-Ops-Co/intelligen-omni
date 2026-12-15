@@ -1,0 +1,57 @@
+# Reference this view as dbt_semantic__jaffle_shop_semantic_vw__products
+# View is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+description: Product dimension table
+
+schema: DBT_MARTS
+folder: DBT_SEMANTIC/jaffle_shop_semantic_vw
+table_name: PRODUCTS
+
+dimensions:
+  product_id:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"PRODUCT_ID"'
+    format: ID
+    description: Unique product identifier
+    primary_key: true
+
+  product_name:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"PRODUCT_NAME"'
+    description: Name of the product
+    synonyms: [ item_name, product ]
+
+  product_type:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"PRODUCT_TYPE"'
+    description: Type or category of the product
+    synonyms: [ category, product_category ]
+
+  product_description:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"PRODUCT_DESCRIPTION"'
+    description: Description of the product
+
+  product_price:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"PRODUCT_PRICE"'
+    description: Listed price of the product
+
+  is_food_item:
+    sql: '"IS_FOOD_ITEM"'
+
+  is_drink_item:
+    sql: '"IS_DRINK_ITEM"'
+
+  product_is_drink:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"IS_DRINK_ITEM"'
+    description: Whether this product is a drink item
+
+  product_is_food:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"IS_FOOD_ITEM"'
+    description: Whether this product is a food item
+
+measures:
+  count:
+    aggregate_type: count

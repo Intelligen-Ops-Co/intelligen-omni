@@ -1,0 +1,88 @@
+# Reference this view as dbt_semantic__jaffle_shop_semantic_vw__customers
+# View is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+description: Customer grain mart with lifetime metrics
+
+schema: DBT_MARTS
+folder: DBT_SEMANTIC/jaffle_shop_semantic_vw
+table_name: CUSTOMERS
+
+dimensions:
+  customer_id:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"CUSTOMER_ID"'
+    format: ID
+    description: Unique customer identifier
+    primary_key: true
+    synonyms: [ client_id, buyer_id ]
+
+  customer_name:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"CUSTOMER_NAME"'
+    description: Full name of the customer
+    synonyms: [ client_name, buyer_name ]
+
+  count_lifetime_orders:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"COUNT_LIFETIME_ORDERS"'
+    description: Total number of orders the customer has placed
+
+  first_ordered_at:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"FIRST_ORDERED_AT"'
+    description: Timestamp of the customer's first order
+    synonyms: [ first order date, acquisition date ]
+
+  last_ordered_at:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"LAST_ORDERED_AT"'
+    description: Timestamp of the customer's most recent order
+    synonyms: [ most recent order, last purchase date ]
+
+  lifetime_spend_pretax:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"LIFETIME_SPEND_PRETAX"'
+    description: Sum of all pre-tax order subtotals for the customer
+
+  lifetime_tax_paid:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"LIFETIME_TAX_PAID"'
+    description: Sum of all tax paid across all customer orders
+
+  lifetime_spend:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"LIFETIME_SPEND"'
+    description: Gross lifetime spend inclusive of tax
+
+  customer_type:
+    # Dimension is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: '"CUSTOMER_TYPE"'
+    description: Whether the customer is new or returning
+    synonyms: [ new or returning, customer segment ]
+
+measures:
+  count:
+    aggregate_type: count
+
+  customer_count:
+    # Measure is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: COUNT(DISTINCT "CUSTOMER_ID")
+    description: Number of unique customers
+    synonyms: [ number of customers, unique customers ]
+
+  total_lifetime_orders_sum:
+    # Measure is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: SUM("COUNT_LIFETIME_ORDERS")
+    description: Total count of lifetime orders across all customers
+    synonyms: [ lifetime orders, count lifetime orders ]
+
+  total_lifetime_spend_pretax_sum:
+    # Measure is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: SUM("LIFETIME_SPEND_PRETAX")
+    description: Total customer lifetime spend before tax
+    synonyms: [ ltv pre-tax, lifetime spend before tax ]
+
+  total_lifetime_spend_sum:
+    # Measure is defined in the semantic view JAFFLE_SHOP_SEMANTIC_VW in the data warehouse
+    sql: SUM("LIFETIME_SPEND")
+    description: Gross lifetime spend across all customers inclusive of tax
+    synonyms: [ ltv, lifetime value ]

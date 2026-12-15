@@ -1,0 +1,71 @@
+# Topic is generated from the semantic view OMNI.DBT_SEMANTIC.ORDERS_TIME_SPINE
+semantic_view: OMNI.DBT_SEMANTIC.ORDERS_TIME_SPINE
+label: Orders Time Spine
+description: Simple orders model with a time spine dimension for date-based
+  analysis. The time spine provides a complete calendar to join orders against.
+
+views:
+  dbt_semantic__orders_time_spine__metricflow_time_spine:
+    label: Metricflow Time Spine
+
+    schema: DBT_MARTS
+    table_name: METRICFLOW_TIME_SPINE
+
+    dimensions:
+      date_day:
+        sql: '"DATE_DAY"'
+        primary_key: true
+
+  dbt_semantic__orders_time_spine__orders:
+    label: Orders
+
+    schema: DBT_MARTS
+    table_name: ORDERS
+
+    dimensions:
+      count_order_items:
+        sql: '"COUNT_ORDER_ITEMS"'
+
+      customer_id:
+        sql: '"CUSTOMER_ID"'
+
+      is_drink_order:
+        sql: '"IS_DRINK_ORDER"'
+
+      is_food_order:
+        sql: '"IS_FOOD_ORDER"'
+
+      location_id:
+        sql: '"LOCATION_ID"'
+
+      ordered_at:
+        sql: '"ORDERED_AT"'
+
+      order_id:
+        sql: '"ORDER_ID"'
+
+      order_cost:
+        sql: '"ORDER_COST"'
+
+      order_total:
+        sql: '"ORDER_TOTAL"'
+
+    measures:
+      cost_rate:
+        sql: DIV0(SUM(${dbt_semantic__orders_time_spine__orders.order_cost}),
+          SUM(${dbt_semantic__orders_time_spine__orders.order_total}))
+        description: Order cost divided by order total
+
+      total_order_cost:
+        sql: SUM(${dbt_semantic__orders_time_spine__orders.order_cost})
+
+      total_order_total:
+        sql: SUM(${dbt_semantic__orders_time_spine__orders.order_total})
+
+relationships:
+  - join_from_view: dbt_semantic__orders_time_spine__orders
+    join_to_view: dbt_semantic__orders_time_spine__metricflow_time_spine
+    join_type: always_left
+    on_sql: ${dbt_semantic__orders_time_spine__orders.ordered_at} =
+      ${dbt_semantic__orders_time_spine__metricflow_time_spine.date_day}
+    relationship_type: many_to_one

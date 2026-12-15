@@ -1,0 +1,88 @@
+# Reference this view as transfermarkt__football_analytics__transfers
+# View is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+description: Player transfer history
+
+schema: TRANSFERMARKT
+folder: TRANSFERMARKT/football_analytics
+table_name: TRANSFERS
+
+dimensions:
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  transfer_date:
+    sql: '"TRANSFER_DATE"'
+
+  transfer_season:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"TRANSFER_SEASON"'
+    description: Season when transfer occurred
+
+  from_club_id:
+    sql: '"FROM_CLUB_ID"'
+    format: ID
+
+  to_club_id:
+    sql: '"TO_CLUB_ID"'
+    format: ID
+
+  from_club_name:
+    sql: '"FROM_CLUB_NAME"'
+
+  to_club_name:
+    sql: '"TO_CLUB_NAME"'
+
+  transfer_fee:
+    sql: '"TRANSFER_FEE"'
+
+  market_value_in_eur:
+    sql: '"MARKET_VALUE_IN_EUR"'
+
+  player_name:
+    sql: '"PLAYER_NAME"'
+
+  fee_amount:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"TRANSFER_FEE"'
+
+  market_value:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"MARKET_VALUE_IN_EUR"'
+
+  from_club:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"FROM_CLUB_NAME"'
+    description: Club the player transferred from
+    synonyms: [ previous club, selling club ]
+
+  to_club:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"TO_CLUB_NAME"'
+    description: Club the player transferred to
+    synonyms: [ new club, buying club ]
+
+measures:
+  count:
+    aggregate_type: count
+
+  average_transfer_fee:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: AVG("FEE_AMOUNT")
+    description: Average transfer fee
+
+  total_transfer_fees:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: SUM("FEE_AMOUNT")
+    description: Total transfer fees spent
+
+  transfer_count:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: COUNT("PLAYER_ID")
+    description: Number of transfers
+
+custom_compound_primary_key_sql:
+  [
+    "${transfermarkt__football_analytics__transfers.player_id}",
+    "${transfermarkt__football_analytics__transfers.transfer_date}"
+  ]

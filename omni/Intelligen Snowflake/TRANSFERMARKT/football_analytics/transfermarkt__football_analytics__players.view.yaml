@@ -1,0 +1,124 @@
+# Reference this view as transfermarkt__football_analytics__players
+# View is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+description: Player profile and career information
+
+schema: TRANSFERMARKT
+folder: TRANSFERMARKT/football_analytics
+table_name: PLAYERS
+
+dimensions:
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+    primary_key: true
+
+  first_name:
+    sql: '"FIRST_NAME"'
+
+  last_name:
+    sql: '"LAST_NAME"'
+
+  name:
+    sql: '"NAME"'
+
+  last_season:
+    sql: '"LAST_SEASON"'
+
+  current_club_id:
+    sql: '"CURRENT_CLUB_ID"'
+    format: ID
+
+  player_code:
+    sql: '"PLAYER_CODE"'
+
+  country_of_birth:
+    sql: '"COUNTRY_OF_BIRTH"'
+
+  city_of_birth:
+    sql: '"CITY_OF_BIRTH"'
+
+  country_of_citizenship:
+    sql: '"COUNTRY_OF_CITIZENSHIP"'
+
+  date_of_birth:
+    sql: '"DATE_OF_BIRTH"'
+
+  sub_position:
+    sql: '"SUB_POSITION"'
+
+  position:
+    sql: '"POSITION"'
+
+  foot:
+    sql: '"FOOT"'
+
+  height_in_cm:
+    sql: '"HEIGHT_IN_CM"'
+
+  contract_expiration_date:
+    sql: '"CONTRACT_EXPIRATION_DATE"'
+
+  agent_name:
+    sql: '"AGENT_NAME"'
+
+  image_url:
+    sql: '"IMAGE_URL"'
+
+  url:
+    sql: '"URL"'
+
+  current_club_domestic_competition_id:
+    sql: '"CURRENT_CLUB_DOMESTIC_COMPETITION_ID"'
+    format: ID
+
+  current_club_name:
+    sql: '"CURRENT_CLUB_NAME"'
+
+  market_value_in_eur:
+    sql: '"MARKET_VALUE_IN_EUR"'
+
+  highest_market_value_in_eur:
+    sql: '"HIGHEST_MARKET_VALUE_IN_EUR"'
+
+  birth_date:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"DATE_OF_BIRTH"'
+    description: Date of birth
+    synonyms: [ birthdate, DOB ]
+
+  height_cm:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"HEIGHT_IN_CM"'
+    description: Player height in centimeters
+
+  player_full_name:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"NAME"'
+    description: Full name of the player
+    synonyms: [ player name, footballer name ]
+
+  player_nationality:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"COUNTRY_OF_CITIZENSHIP"'
+    description: Player nationality
+    synonyms: [ nationality, country ]
+
+  player_position:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"POSITION"'
+    description: Primary playing position
+    synonyms: [ playing position, role ]
+
+measures:
+  count:
+    aggregate_type: count
+
+  average_market_value:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: AVG("MARKET_VALUE_IN_EUR")
+    description: Average market value
+
+  player_count:
+    # Measure is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: COUNT("PLAYER_ID")
+    description: Number of players

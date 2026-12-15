@@ -1,0 +1,48 @@
+# Reference this view as cdc_test_data_data__duties
+catalog: CDC_TEST_DATA
+schema: DATA
+table_name: DUTIES
+
+dimensions:
+  duty_id:
+    sql: '"DUTY_ID"'
+    format: ID
+
+  duty_number:
+    sql: '"DUTY_NUMBER"'
+
+  duty_type:
+    sql: '"DUTY_TYPE"'
+
+  duty_calendar_id:
+    sql: '"DUTY_CALENDAR_ID"'
+    format: ID
+
+  duty_operating_days:
+    sql: '"DUTY_OPERATING_DAYS"'
+
+  duty_guarantee_time:
+    sql: '"DUTY_GUARANTEE_TIME"'
+
+  duty_paid_time:
+    sql: '"DUTY_PAID_TIME"'
+
+  duty_work_time:
+    sql: '"DUTY_WORK_TIME"'
+
+  duty_platform_time:
+    sql: '"DUTY_PLATFORM_TIME"'
+
+  duty_crew_base:
+    sql: '"DUTY_CREW_BASE"'
+
+  duty_crew_schedule:
+    sql: '"DUTY_CREW_SCHEDULE"'
+
+  export_id:
+    sql: '"EXPORT_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count
