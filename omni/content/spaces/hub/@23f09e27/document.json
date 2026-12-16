@@ -1,0 +1,204 @@
+{
+  "abilities": {
+    "canAnalyze": true,
+    "canDownload": true,
+    "canDrill": true,
+    "canDuplicate": true,
+    "canRequestAccess": true,
+    "canSaveSpreadsheets": true,
+    "canSchedule": true,
+    "canUpload": true,
+    "canUseDashboardAi": false,
+    "canUseTimezoneOverride": false,
+    "canViewWorkbook": false,
+    "gitMode": "REQUIRE_PULL_REQUEST",
+    "requirePullRequestToPublish": true
+  },
+  "containers": [
+    {
+      "container": {
+        "children": [
+          {
+            "children": [
+              {
+                "as": "chart",
+                "id": "1",
+                "instanceKey": "01M9YHXVY1G5B72S6NQCSTGM7M",
+                "type": "query"
+              }
+            ],
+            "containerType": "stack",
+            "gridPosition": {
+              "h": 82,
+              "w": 24,
+              "x": 0,
+              "y": 9
+            },
+            "instanceKey": "01M9YHXVY19ZG85P1MWWX5C44X",
+            "metadata": {
+              "attachedQueryKey": "1"
+            },
+            "name": "Query tile container 1",
+            "style": "tile"
+          },
+          {
+            "gridPosition": {
+              "h": 9,
+              "w": 6,
+              "x": 0,
+              "y": 0
+            },
+            "id": "ai9Q9h_S",
+            "instanceKey": "01M9YHXVY1851D5MVWVJTH16TZ",
+            "preset": "tile-align",
+            "type": "filter"
+          }
+        ],
+        "containerType": "grid",
+        "instanceKey": "01M9YHXVY0HJ6BQ01EQXDVE1YZ",
+        "name": "Page layout"
+      },
+      "containerType": "page",
+      "instanceKey": "01M9YHXVY1DC3WG3HRW63FRKJE",
+      "name": "Page 1"
+    },
+    {
+      "children": [
+      ],
+      "containerType": "stack",
+      "direction": "row",
+      "instanceKey": "filter-bar"
+    }
+  ],
+  "controls": {
+    "data": {
+      "ai9Q9h_S": {
+        "config": {
+          "fieldName": "transfermarkt__players.name",
+          "filterControlType": "singleValueEquals",
+          "is_negative": false,
+          "kind": "EQUALS",
+          "label": "Transfermarkt Players Name",
+          "required": true,
+          "type": "string",
+          "values": [
+            "Lionel Messi"
+          ]
+        }
+      }
+    },
+    "order": [
+      "ai9Q9h_S"
+    ]
+  },
+  "description": null,
+  "modelId": "7a7b7cb9-234c-4804-949c-89ffd71acbb6",
+  "name": "Player Dashboard",
+  "queryPresentations": {
+    "data": {
+      "1": {
+        "aiConfig": null,
+        "automaticVis": true,
+        "description": "",
+        "filterOrder": [
+        ],
+        "isSql": false,
+        "name": "⚡️🍣 Query",
+        "prefersChart": true,
+        "query": {
+          "calculations": [
+          ],
+          "column_limit": 50,
+          "column_totals": {
+          },
+          "controls": [
+          ],
+          "custom_summary_types": {
+          },
+          "dbtMode": false,
+          "default_group_by": true,
+          "dimensionIndex": 6,
+          "fields": [
+            "transfermarkt__players.name",
+            "transfermarkt__players.position",
+            "transfermarkt__players.sub_position",
+            "transfermarkt__players.image_url",
+            "transfermarkt__players.current_club_name",
+            "transfermarkt__players.country_of_citizenship"
+          ],
+          "fill_fields": [
+          ],
+          "filters": {
+          },
+          "join_via_map": {
+          },
+          "limit": 1000,
+          "pivots": [
+          ],
+          "rewriteSql": true,
+          "row_totals": {
+          },
+          "sorts": [
+            {
+              "column_name": "transfermarkt__players.name",
+              "sort_descending": false
+            }
+          ],
+          "table": "transfermarkt__players",
+          "userEditedSQL": "",
+          "version": 8
+        },
+        "resultConfig": {
+          "expandedRows": {
+          },
+          "hideIndexColumn": false,
+          "rowBanding": {
+            "bandSize": 1,
+            "enabled": false
+          },
+          "showDescriptions": true,
+          "tableType": "spreadsheet",
+          "truncateHeaders": true,
+          "visColumnDisplay": "hide-view-name"
+        },
+        "sourceQueryPresentationKey": null,
+        "subTitle": null,
+        "topicName": null,
+        "type": "query",
+        "visConfig": {
+          "chartType": "markdown",
+          "fields": [
+            "transfermarkt__players.name",
+            "transfermarkt__players.position",
+            "transfermarkt__players.sub_position",
+            "transfermarkt__players.image_url",
+            "transfermarkt__players.current_club_name",
+            "transfermarkt__players.country_of_citizenship"
+          ],
+          "version": 0,
+          "visConfig": {
+            "config": {
+              "markdown": "<style>\n.deal-logo {\n  object-fit: cover;\n  flex: none;\n  border-radius: 1rem;\n  border: 2px solid rgb(229 231 235);\n  box-shadow: 0 0 0 0 calc(1px) rgb(229 231 235);\n  width: 10rem;\n  height: 13rem;\n  background-color: #ffffff;\n}\n</style>\n\n# {{result._first.transfermarkt__players.name.value}}\n\n<div class=\"deal-header\">\n      <img src={{result._first.transfermarkt__players.image_url.value_static}} class=\"deal-logo\">\n    </div>\n\n---\n\n**POSITION**  \n<span style=\"font-size:20px; font-weight:500;\">\n{{result._first.transfermarkt__players.position.value}}\n</span>\n\n---\n\n**SUB POSITION**  \n<span style=\"font-size:20px; font-weight:500;\">\n{{result._first.transfermarkt__players.sub_position.value}}\n</span>\n\n---\n\n**CURRENT CLUB**  \n<span style=\"font-size:20px; font-weight:500;\">\n{{result._first.transfermarkt__players.current_club_name.value}}\n</span>\n\n---\n\n**COUNTRY OF CITIZENSHIP**  \n<span style=\"font-size:20px; font-weight:500;\">\n{{result._first.transfermarkt__players.country_of_citizenship.value}}\n</span>"
+            },
+            "visType": "omni-markdown"
+          }
+        }
+      }
+    },
+    "order": [
+      "1"
+    ]
+  },
+  "settings": {
+    "controlBar": {
+      "collapsible": true,
+      "defaultExpanded": false,
+      "fixed": false
+    },
+    "crossfilterEnabled": false,
+    "customText": null,
+    "facetFilters": false,
+    "refreshInterval": null,
+    "runQueriesOn": null
+  }
+}
