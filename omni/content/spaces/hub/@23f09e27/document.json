@@ -19,29 +19,6 @@
       "container": {
         "children": [
           {
-            "children": [
-              {
-                "as": "chart",
-                "id": "1",
-                "instanceKey": "01M9YHXVY1G5B72S6NQCSTGM7M",
-                "type": "query"
-              }
-            ],
-            "containerType": "stack",
-            "gridPosition": {
-              "h": 82,
-              "w": 24,
-              "x": 0,
-              "y": 9
-            },
-            "instanceKey": "01M9YHXVY19ZG85P1MWWX5C44X",
-            "metadata": {
-              "attachedQueryKey": "1"
-            },
-            "name": "Query tile container 1",
-            "style": "tile"
-          },
-          {
             "gridPosition": {
               "h": 9,
               "w": 6,
@@ -52,6 +29,29 @@
             "instanceKey": "01M9YHXVY1851D5MVWVJTH16TZ",
             "preset": "tile-align",
             "type": "filter"
+          },
+          {
+            "children": [
+              {
+                "as": "chart",
+                "id": "1",
+                "instanceKey": "01M9YHXVY1G5B72S6NQCSTGM7M",
+                "type": "query"
+              }
+            ],
+            "containerType": "stack",
+            "gridPosition": {
+              "h": 78,
+              "w": 24,
+              "x": 0,
+              "y": 9
+            },
+            "instanceKey": "01M9YHXVY19ZG85P1MWWX5C44X",
+            "metadata": {
+              "attachedQueryKey": "1"
+            },
+            "name": "Query tile container 1",
+            "style": "tile"
           }
         ],
         "containerType": "grid",
