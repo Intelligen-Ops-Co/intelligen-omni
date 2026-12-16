@@ -83,18 +83,6 @@ dimensions:
   aggregate:
     sql: '"AGGREGATE"'
 
-  attendance_count:
-    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
-    sql: '"ATTENDANCE"'
-
-  away_goals:
-    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
-    sql: '"AWAY_CLUB_GOALS"'
-
-  home_goals:
-    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
-    sql: '"HOME_CLUB_GOALS"'
-
   game_match_date:
     # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
     sql: '"DATE"'
@@ -106,6 +94,18 @@ dimensions:
     sql: '"ROUND"'
     description: Round or matchday of the game
     synonyms: [ matchday, gameweek ]
+
+  attendance_count:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"ATTENDANCE"'
+
+  away_goals:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"AWAY_CLUB_GOALS"'
+
+  home_goals:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"HOME_CLUB_GOALS"'
 
 measures:
   count:

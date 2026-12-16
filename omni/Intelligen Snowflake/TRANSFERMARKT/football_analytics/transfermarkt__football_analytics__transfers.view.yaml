@@ -42,14 +42,6 @@ dimensions:
   player_name:
     sql: '"PLAYER_NAME"'
 
-  fee_amount:
-    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
-    sql: '"TRANSFER_FEE"'
-
-  market_value:
-    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
-    sql: '"MARKET_VALUE_IN_EUR"'
-
   from_club:
     # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
     sql: '"FROM_CLUB_NAME"'
@@ -61,6 +53,14 @@ dimensions:
     sql: '"TO_CLUB_NAME"'
     description: Club the player transferred to
     synonyms: [ new club, buying club ]
+
+  fee_amount:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"TRANSFER_FEE"'
+
+  market_value:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"MARKET_VALUE_IN_EUR"'
 
 measures:
   count:

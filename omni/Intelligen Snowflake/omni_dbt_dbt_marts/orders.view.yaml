@@ -101,6 +101,18 @@ dimensions:
     sql: ${omni_dbt_dbt_marts__orders.customer_id}
     hidden: true
 
+  _filter_new_customer_orders:
+    # Produced by the dbt semantic layer integration
+    sql: ${omni_dbt_dbt_marts__orders.customer_order_number} = 1
+    description: Intermediate filter dimension for measure new_customer_orders
+    hidden: true
+
+  _filter_large_orders:
+    # Produced by the dbt semantic layer integration
+    sql: ${omni_dbt_dbt_marts__orders.order_total_dim} >= 20
+    description: Intermediate filter dimension for measure large_orders
+    hidden: true
+
   _filter_food_orders:
     # Produced by the dbt semantic layer integration
     sql: ${omni_dbt_dbt_marts__orders.is_food_order} = TRUE
@@ -113,18 +125,6 @@ dimensions:
     description: Intermediate filter dimension for measure drink_orders
     hidden: true
 
-  _filter_large_orders:
-    # Produced by the dbt semantic layer integration
-    sql: ${omni_dbt_dbt_marts__orders.order_total_dim} >= 20
-    description: Intermediate filter dimension for measure large_orders
-    hidden: true
-
-  _filter_new_customer_orders:
-    # Produced by the dbt semantic layer integration
-    sql: ${omni_dbt_dbt_marts__orders.customer_order_number} = 1
-    description: Intermediate filter dimension for measure new_customer_orders
-    hidden: true
-
 measures:
   count:
     aggregate_type: count
@@ -133,6 +133,26 @@ measures:
     # Measure is defined in the 'orders' dbt semantic model (models/jaffle_shop/marts/orders.yml)
     sql: "1"
     aggregate_type: sum
+
+  new_customer_orders:
+    # Measure is defined by the 'new_customer_orders' dbt metric (models/jaffle_shop/marts/orders.yml)
+    sql: "1"
+    label: New Customers
+    description: New customer's first order count
+    aggregate_type: sum
+    filters:
+      _filter_new_customer_orders:
+        is: true
+
+  large_orders:
+    # Measure is defined by the 'large_orders' dbt metric (models/jaffle_shop/marts/orders.yml)
+    sql: "1"
+    label: Large Orders
+    description: Count of orders with order total over 20.
+    aggregate_type: sum
+    filters:
+      _filter_large_orders:
+        is: true
 
   orders:
     # Measure is defined by the 'orders' dbt metric (models/jaffle_shop/marts/orders.yml)
@@ -159,26 +179,6 @@ measures:
     aggregate_type: sum
     filters:
       _filter_drink_orders:
-        is: true
-
-  large_orders:
-    # Measure is defined by the 'large_orders' dbt metric (models/jaffle_shop/marts/orders.yml)
-    sql: "1"
-    label: Large Orders
-    description: Count of orders with order total over 20.
-    aggregate_type: sum
-    filters:
-      _filter_large_orders:
-        is: true
-
-  new_customer_orders:
-    # Measure is defined by the 'new_customer_orders' dbt metric (models/jaffle_shop/marts/orders.yml)
-    sql: "1"
-    label: New Customers
-    description: New customer's first order count
-    aggregate_type: sum
-    filters:
-      _filter_new_customer_orders:
         is: true
 
 #The info below was pulled from your dbt repository and is read-only.

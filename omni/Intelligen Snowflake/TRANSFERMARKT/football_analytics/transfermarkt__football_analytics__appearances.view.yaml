@@ -53,6 +53,18 @@ dimensions:
   minutes_played:
     sql: '"MINUTES_PLAYED"'
 
+  appearance_match_date:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"DATE"'
+    description: Date of the appearance
+    synonyms: [ appearance date, game date ]
+
+  appearance_player_name:
+    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
+    sql: '"PLAYER_NAME"'
+    description: Player name of the appearance
+    synonyms: [ appearance player name ]
+
   assists_made:
     # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
     sql: '"ASSISTS"'
@@ -72,18 +84,6 @@ dimensions:
   minutes_on_field:
     # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
     sql: '"MINUTES_PLAYED"'
-
-  appearance_match_date:
-    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
-    sql: '"DATE"'
-    description: Date of the appearance
-    synonyms: [ appearance date, game date ]
-
-  appearance_player_name:
-    # Dimension is defined in the semantic view FOOTBALL_ANALYTICS in the data warehouse
-    sql: '"PLAYER_NAME"'
-    description: Player name of the appearance
-    synonyms: [ appearance player name ]
 
 measures:
   count:

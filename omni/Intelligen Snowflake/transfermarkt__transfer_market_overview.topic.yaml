@@ -64,12 +64,6 @@ views:
     table_name: TRANSFERS
 
     dimensions:
-      fee:
-        sql: '"TRANSFER_FEE"'
-
-      value_at_transfer:
-        sql: '"MARKET_VALUE_IN_EUR"'
-
       season:
         sql: '"TRANSFER_SEASON"'
         description: Transfer season
@@ -77,6 +71,12 @@ views:
       transfer_date_dim:
         sql: ${transfermarkt__transfer_market_overview__transfers.transfer_date}
         description: Date of transfer
+
+      fee:
+        sql: '"TRANSFER_FEE"'
+
+      value_at_transfer:
+        sql: '"MARKET_VALUE_IN_EUR"'
 
       player_id:
         sql: '"PLAYER_ID"'
