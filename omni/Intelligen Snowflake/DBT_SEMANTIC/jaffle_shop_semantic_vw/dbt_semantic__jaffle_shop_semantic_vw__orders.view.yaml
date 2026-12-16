@@ -118,3 +118,12 @@ measures:
     sql: SUM("TAX_PAID_FACT")
     description: Total tax collected across all orders
     synonyms: [ total tax ]
+
+ai_context: |-
+  As of December 16, 2026, this view contains orders from September 2024
+  through August 2025. For recent-period trends and forecasts, check the
+  available ordered_at range and state it up front if the requested period
+  extends beyond it. Say that out-of-range months have no data coverage.
+  Report zero orders only for months with confirmed coverage. If showing
+  an older trend instead, label it as a historical comparison and give
+  its dates. Explain the coverage limit before offering a forecast. WHAT!
