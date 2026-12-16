@@ -1,19 +1,3 @@
-# Relationship is defined in the 'order_item' dbt semantic model (models/jaffle_shop/marts/order_items.yml)
-- join_from_view: dbt_marts__order_items
-  join_to_view: dbt_marts__orders
-  join_type: always_left
-  on_sql: ${dbt_marts__order_items._entity_order_id} =
-    ${dbt_marts__orders._entity_order_id}
-  relationship_type: assumed_many_to_one
-
-# Relationship is defined in the 'order_item' dbt semantic model (models/jaffle_shop/marts/order_items.yml)
-- join_from_view: dbt_marts__order_items
-  join_to_view: dbt_marts__products
-  join_type: always_left
-  on_sql: ${dbt_marts__order_items._entity_product} =
-    ${dbt_marts__products._entity_product}
-  relationship_type: assumed_many_to_one
-
 # Relationship is defined in the 'orders' dbt semantic model (models/jaffle_shop/marts/orders.yml)
 - join_from_view: dbt_marts__orders
   join_to_view: dbt_marts__locations
@@ -28,6 +12,22 @@
   join_type: always_left
   on_sql: ${dbt_marts__orders._entity_customer} =
     ${dbt_marts__customers._entity_customer}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the 'order_item' dbt semantic model (models/jaffle_shop/marts/order_items.yml)
+- join_from_view: dbt_marts__order_items
+  join_to_view: dbt_marts__orders
+  join_type: always_left
+  on_sql: ${dbt_marts__order_items._entity_order_id} =
+    ${dbt_marts__orders._entity_order_id}
+  relationship_type: assumed_many_to_one
+
+# Relationship is defined in the 'order_item' dbt semantic model (models/jaffle_shop/marts/order_items.yml)
+- join_from_view: dbt_marts__order_items
+  join_to_view: dbt_marts__products
+  join_type: always_left
+  on_sql: ${dbt_marts__order_items._entity_product} =
+    ${dbt_marts__products._entity_product}
   relationship_type: assumed_many_to_one
 
 - join_from_view: cdc_test_data_data__blocks
