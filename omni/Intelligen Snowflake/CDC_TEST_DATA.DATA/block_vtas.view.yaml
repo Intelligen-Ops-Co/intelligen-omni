@@ -10,7 +10,7 @@ dimensions:
 
   vta_id:
     sql: '"VTA_ID"'
-    format: ID
+    format: id
 
   export_id:
     sql: '"EXPORT_ID"'
